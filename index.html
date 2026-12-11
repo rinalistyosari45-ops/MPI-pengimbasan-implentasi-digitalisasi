@@ -1,0 +1,2083 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengimbasan Digitalisasi Pembelajaran | SDN 1 Bulok</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#060c1f',
+                            900: '#0b1536',
+                            800: '#132354',
+                            700: '#1c3378',
+                        },
+                        electric: {
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                        },
+                        royal: {
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Animations & Glassmorphism */
+        body {
+            background-color: #f8fafc;
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+
+        .hero-gradient {
+            background: radial-gradient(circle at top right, #311068 0%, #0f172a 45%, #060c1f 100%);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .tech-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(139, 92, 246, 0.06) 1px, transparent 1px);
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .animate-float {
+            animation: floatSlow 5s ease-in-out infinite;
+        }
+
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .tab-panel {
+            animation: fadeSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-royal-500 selection:text-white">
+
+    <!-- Toast Notification Container (Replaces alert()) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ===================================================================== -->
+    <!-- HALAMAN PEMBUKA (COVER / SPLASH SCREEN)                               -->
+    <!-- ===================================================================== -->
+    <section id="cover-page" class="min-h-screen hero-gradient tech-grid text-white relative flex flex-col justify-between overflow-hidden">
+        <!-- Decorative Glowing Orbs -->
+        <div class="absolute -top-24 -left-24 w-96 h-96 bg-royal-600/30 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 -right-24 w-96 h-96 bg-electric-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <!-- Top Header Bar: Identitas & Slot Logo SDN 1 Bulok -->
+        <header class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+                <!-- Slot Logo Resmi Sekolah (Bisa diklik untuk mengganti logo lokal saat presentasi) -->
+                <div onclick="document.getElementById('logo-uploader').click()" title="Klik untuk mengganti Logo Resmi SDN 1 Bulok" class="cursor-pointer group relative w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/10 border-2 border-dashed border-electric-400/60 hover:border-electric-400 flex items-center justify-center overflow-hidden shadow-lg transition-all">
+                    <img id="school-logo-preview" src="" alt="Logo SDN 1 Bulok" class="hidden w-full h-full object-contain p-1 bg-white">
+                    <div id="school-logo-placeholder" class="text-center p-1">
+                        <i class="fa-solid fa-school text-electric-400 text-lg sm:text-xl block"></i>
+                        <span class="text-[9px] uppercase tracking-wider text-slate-300 font-semibold block leading-tight mt-0.5">Logo Sekolah</span>
+                    </div>
+                    <div class="absolute inset-0 bg-navy-950/75 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+                        <i class="fa-solid fa-camera text-white text-xs"></i>
+                    </div>
+                </div>
+                <input type="file" id="logo-uploader" accept="image/*" class="hidden" onchange="handleLogoUpload(event)">
+
+                <div>
+                    <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-electric-500/20 border border-electric-400/30 text-electric-300 text-xs font-semibold mb-1">
+                        <i class="fa-solid fa-building-columns"></i> TUAN RUMAH PENGIMBASAN
+                    </div>
+                    <h2 class="font-display font-bold text-lg sm:text-xl tracking-wide text-white">SDN 1 BULOK</h2>
+                    <p class="text-xs text-slate-300">Sasaran: Guru Sekolah Dasar & Rekan Sejawat</p>
+                </div>
+            </div>
+
+            <!-- Kontrol Audio Narasi Pembuka -->
+            <div class="flex items-center gap-2">
+                <button id="btn-narration-cover" onclick="toggleWelcomeNarration()" class="flex items-center gap-2.5 px-4 py-2.5 rounded-xl glass-card hover:bg-white/15 text-sm font-medium text-white transition-all shadow-md">
+                    <span id="narration-icon-wrapper" class="w-7 h-7 rounded-full bg-gradient-to-tr from-electric-500 to-royal-500 flex items-center justify-center">
+                        <i id="narration-icon" class="fa-solid fa-volume-high text-xs"></i>
+                    </span>
+                    <span id="narration-label">Putar Narasi Pembuka</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Center Main Content -->
+        <main class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <!-- Left Column: Judul & Identitas Pemateri -->
+            <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-royal-600/40 to-electric-600/40 border border-royal-400/40 text-electric-300 text-xs sm:text-sm font-semibold tracking-wider uppercase">
+                    <i class="fa-solid fa-sparkles text-amber-300"></i> Media Pembelajaran Interaktif (MPI)
+                </div>
+
+                <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.25rem] leading-tight tracking-tight">
+                    PENGIMBASAN <br>
+                    <span class="bg-gradient-to-r from-electric-400 via-sky-300 to-purple-400 bg-clip-text text-transparent">
+                        DIGITALISASI PEMBELAJARAN
+                    </span>
+                </h1>
+
+                <div class="p-4 sm:p-5 rounded-2xl glass-card border-l-4 border-l-electric-400">
+                    <p class="font-display font-bold text-lg sm:text-2xl text-amber-300 tracking-wide">
+                        “BERKARYA DENGAN AI, BERBAGI UNTUK NEGERI”
+                    </p>
+                    <p class="text-slate-200 text-sm sm:text-base mt-1.5 leading-relaxed">
+                        Pemanfaatan <strong>ChatGPT</strong> dan <strong>Gemini AI</strong> untuk Mengembangkan Media dan Perangkat Pembelajaran Digital.
+                    </p>
+                </div>
+
+                <!-- Kartu Identitas Pemateri -->
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-1">
+                    <div class="flex items-center gap-3.5 px-5 py-3.5 rounded-2xl bg-navy-800/80 border border-slate-700/80 shadow-xl w-full sm:w-auto">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-royal-500 to-electric-500 flex items-center justify-center text-white font-display font-bold text-lg shrink-0 shadow-md">
+                            RL
+                        </div>
+                        <div class="text-left">
+                            <span class="text-[11px] uppercase tracking-wider text-electric-400 font-semibold block">Pemateri / Narasumber</span>
+                            <p class="font-display font-bold text-base sm:text-lg text-white">RINA LISTYOSARI, S.Pd.</p>
+                            <p class="text-xs text-slate-300 flex items-center gap-1.5">
+                                <i class="fa-solid fa-location-dot text-royal-400"></i> SDN 1 BULOK (Tuan Rumah Pengimbasan)
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CTA Button -->
+                <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                    <button onclick="startActivity()" class="w-full sm:w-auto group relative inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-electric-500 via-blue-600 to-royal-600 hover:from-electric-400 hover:to-royal-500 text-white font-display font-bold text-base sm:text-lg shadow-lg shadow-electric-500/30 transition-all transform hover:-translate-y-0.5 active:translate-y-0">
+                        <span>MULAI KEGIATAN</span>
+                        <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                    </button>
+                    <span class="text-xs text-slate-400 flex items-center gap-1.5">
+                        <i class="fa-solid fa-circle-info text-electric-400"></i> Klik untuk masuk ke 9 Modul Interaktif
+                    </span>
+                </div>
+            </div>
+
+            <!-- Right Column: Ilustrasi Teknologi Pendidikan & Guru Menggunakan Laptop (Custom SVG) -->
+            <div class="lg:col-span-5 flex justify-center">
+                <div class="relative w-full max-w-md animate-float">
+                    <!-- Floating Badges: ChatGPT, Gemini AI, GitHub -->
+                    <div class="absolute -top-4 left-2 sm:left-4 z-20 px-3.5 py-2 rounded-xl bg-emerald-950/90 border border-emerald-400/40 shadow-lg flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs">
+                            <i class="fa-solid fa-robot"></i>
+                        </span>
+                        <div>
+                            <p class="text-xs font-bold text-white leading-none">ChatGPT</p>
+                            <p class="text-[10px] text-emerald-300">Prompt Engineering</p>
+                        </div>
+                    </div>
+
+                    <div class="absolute top-12 -right-2 sm:-right-4 z-20 px-3.5 py-2 rounded-xl bg-indigo-950/90 border border-indigo-400/40 shadow-lg flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-lg bg-indigo-500/20 text-sky-300 flex items-center justify-center text-xs">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </span>
+                        <div>
+                            <p class="text-xs font-bold text-white leading-none">Gemini AI</p>
+                            <p class="text-[10px] text-sky-300">MPI, RPM & Storybook</p>
+                        </div>
+                    </div>
+
+                    <div class="absolute -bottom-3 left-6 z-20 px-3.5 py-2 rounded-xl bg-slate-900/95 border border-purple-400/40 shadow-lg flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-lg bg-purple-500/20 text-purple-300 flex items-center justify-center text-xs">
+                            <i class="fa-brands fa-github"></i>
+                        </span>
+                        <div>
+                            <p class="text-xs font-bold text-white leading-none">GitHub Pages</p>
+                            <p class="text-[10px] text-purple-300">Publikasi Tautan</p>
+                        </div>
+                    </div>
+
+                    <!-- Custom SVG Illustration: Guru Inovatif dengan Laptop & Ekosistem AI -->
+                    <div class="glass-card rounded-3xl p-6 shadow-2xl border border-white/15">
+                        <svg viewBox="0 0 420 340" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Background Tech Ring -->
+                            <circle cx="210" cy="170" r="135" stroke="url(#ringGrad)" stroke-width="2" stroke-dasharray="8 8"/>
+                            <circle cx="210" cy="170" r="105" fill="url(#glowGrad)" opacity="0.25"/>
+                            
+                            <!-- Floating UI Cards in Background -->
+                            <rect x="45" y="65" width="90" height="54" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+                            <circle cx="60" cy="80" r="4" fill="#38bdf8"/>
+                            <rect x="70" y="77" width="48" height="6" rx="3" fill="#94a3b8"/>
+                            <rect x="56" y="92" width="66" height="5" rx="2.5" fill="#475569"/>
+                            <rect x="56" y="102" width="42" height="5" rx="2.5" fill="#8b5cf6"/>
+
+                            <rect x="285" y="75" width="92" height="56" rx="10" fill="#1e293b" stroke="#a855f7" stroke-width="1.5"/>
+                            <path d="M302 95L307 100L317 89" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <rect x="324" y="92" width="40" height="6" rx="3" fill="#e2e8f0"/>
+                            <rect x="298" y="109" width="66" height="6" rx="3" fill="#64748b"/>
+
+                            <!-- Stylized Educator (Guru) Figure -->
+                            <!-- Body / Blazer -->
+                            <path d="M148 255C148 220 175 202 210 202C245 202 272 220 272 255H148Z" fill="url(#blazerGrad)"/>
+                            <!-- Inner Shirt -->
+                            <path d="M194 202L210 232L226 202H194Z" fill="#f8fafc"/>
+                            <!-- Neck -->
+                            <rect x="201" y="182" width="18" height="24" rx="8" fill="#fed7aa"/>
+                            <!-- Head / Hijab / Hair Frame -->
+                            <circle cx="210" cy="152" r="36" fill="#312e81"/>
+                            <circle cx="210" cy="155" r="27" fill="#ffedd5"/>
+                            <!-- Hijab / Hair Drape -->
+                            <path d="M174 155C174 132 190 116 210 116C230 116 246 132 246 155C246 178 234 196 210 196C186 196 174 178 174 155Z" stroke="#6366f1" stroke-width="3"/>
+                            <!-- Glasses & Smile -->
+                            <rect x="192" y="149" width="14" height="10" rx="3" stroke="#1e293b" stroke-width="2"/>
+                            <rect x="214" y="149" width="14" height="10" rx="3" stroke="#1e293b" stroke-width="2"/>
+                            <line x1="206" y1="154" x2="214" y2="154" stroke="#1e293b" stroke-width="2"/>
+                            <path d="M203 168C207 172 213 172 217 168" stroke="#9a3412" stroke-width="2.2" stroke-linecap="round"/>
+
+                            <!-- Modern Laptop -->
+                            <rect x="132" y="218" width="156" height="86" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
+                            <!-- AI Sparkle Logo on Laptop Lid -->
+                            <path d="M210 245L214 256L225 260L214 264L210 275L206 264L195 260L206 256L210 245Z" fill="url(#sparkGrad)"/>
+                            <!-- Desk Base -->
+                            <rect x="105" y="304" width="210" height="8" rx="4" fill="#334155"/>
+
+                            <defs>
+                                <linearGradient id="ringGrad" x1="75" y1="35" x2="345" y2="305" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#38bdf8"/>
+                                    <stop offset="1" stop-color="#8b5cf6"/>
+                                </linearGradient>
+                                <radialGradient id="glowGrad" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(210 170) rotate(90) scale(105)">
+                                    <stop stop-color="#38bdf8"/>
+                                    <stop offset="1" stop-color="#0f172a" stop-opacity="0"/>
+                                </radialGradient>
+                                <linearGradient id="blazerGrad" x1="148" y1="202" x2="272" y2="255" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#0284c7"/>
+                                    <stop offset="1" stop-color="#6d28d9"/>
+                                </linearGradient>
+                                <linearGradient id="sparkGrad" x1="195" y1="245" x2="225" y2="275" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#38bdf8"/>
+                                    <stop offset="1" stop-color="#e879f9"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Footer Bar -->
+        <footer class="relative z-10 border-t border-white/10 bg-navy-950/60 backdrop-blur-md">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300">
+                <span><i class="fa-solid fa-chalkboard-user text-electric-400 mr-1.5"></i> Kegiatan Pengimbasan Digitalisasi Pembelajaran</span>
+                <span>SDN 1 Bulok &bull; Tahun 2026</span>
+            </div>
+        </footer>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- APLIKASI UTAMA MPI (9 MENU INTERAKTIF)                                -->
+    <!-- ===================================================================== -->
+    <div id="main-app" class="hidden min-h-screen flex flex-col">
+        
+        <!-- Top Navigation Bar -->
+        <nav class="sticky top-0 z-40 bg-navy-900 text-white shadow-lg border-b border-navy-700">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-16">
+                    <!-- Brand & Back to Cover -->
+                    <div class="flex items-center gap-3">
+                        <button onclick="backToCover()" title="Kembali ke Halaman Pembuka" class="p-2 rounded-xl bg-navy-800 hover:bg-navy-700 text-electric-400 transition-colors">
+                            <i class="fa-solid fa-house-chimney"></i>
+                        </button>
+                        <div>
+                            <h1 class="font-display font-bold text-sm sm:text-base leading-tight text-white">MPI PENGIMBASAN AI</h1>
+                            <p class="text-[11px] text-electric-300">SDN 1 Bulok &bull; Rina Listyosari, S.Pd.</p>
+                        </div>
+                    </div>
+
+                    <!-- Progress & Audio Quick Control -->
+                    <div class="flex items-center gap-3">
+                        <div class="hidden md:flex items-center gap-2 bg-navy-800 px-3 py-1.5 rounded-xl border border-navy-700">
+                            <span class="text-xs text-slate-300">Progres Belajar:</span>
+                            <div class="w-24 h-2 bg-navy-950 rounded-full overflow-hidden">
+                                <div id="progress-bar" class="h-full bg-gradient-to-r from-electric-400 to-royal-500 transition-all duration-500" style="width: 11%"></div>
+                            </div>
+                            <span id="progress-text" class="text-xs font-bold text-electric-400">1/9</span>
+                        </div>
+                        <button onclick="toggleWelcomeNarration()" class="p-2.5 rounded-xl bg-navy-800 hover:bg-royal-600 text-white text-xs font-medium flex items-center gap-1.5 transition-colors" title="Putar/Hentikan Narasi Pembuka">
+                            <i class="fa-solid fa-volume-high text-electric-400"></i>
+                            <span class="hidden sm:inline">Narasi</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Horizontal Scrollable Menu Strip (9 Menu Utama) -->
+            <div class="bg-navy-950/90 border-t border-navy-800">
+                <div class="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
+                    <div id="nav-tabs" class="flex items-center gap-1.5 overflow-x-auto py-2.5 no-scrollbar">
+                        <!-- Tab buttons injected by JS -->
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+            
+            <!-- =============================================================== -->
+            <!-- MENU 1: BERANDA (DASHBOARD KARTU INTERAKTIF)                    -->
+            <!-- =============================================================== -->
+            <div id="section-beranda" class="tab-panel space-y-8">
+                <!-- Welcome Banner -->
+                <div class="rounded-3xl hero-gradient text-white p-6 sm:p-8 shadow-xl relative overflow-hidden">
+                    <div class="relative z-10 max-w-3xl space-y-3">
+                        <span class="inline-block px-3 py-1 rounded-full bg-electric-500/20 border border-electric-400/30 text-electric-300 text-xs font-semibold">
+                            BERANDA UTAMA MPI
+                        </span>
+                        <h2 class="font-display font-extrabold text-2xl sm:text-3xl">
+                            Selamat Datang, Bapak dan Ibu Guru Hebat!
+                        </h2>
+                        <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
+                            Silakan pilih salah satu dari <strong>9 Kartu Menu Interaktif</strong> di bawah ini untuk mempelajari langkah demi langkah pemanfaatan <strong>ChatGPT</strong>, <strong>Gemini AI</strong>, dan <strong>GitHub Pages</strong> dalam pembelajaran di Sekolah Dasar.
+                        </p>
+                    </div>
+                    <i class="fa-solid fa-microchip absolute -bottom-6 -right-6 text-9xl text-white/5 pointer-events-none"></i>
+                </div>
+
+                <!-- 9 Interactive Menu Cards Grid -->
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-display font-bold text-lg sm:text-xl text-navy-900 flex items-center gap-2">
+                            <i class="fa-solid fa-grid-2 text-royal-600"></i> Peta Navigasi Materi Pengimbasan
+                        </h3>
+                        <span class="text-xs text-slate-500">Klik kartu untuk membuka materi</span>
+                    </div>
+                    <div id="home-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                        <!-- Cards populated via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- =============================================================== -->
+            <!-- MENU 2: TUJUAN PEMBELAJARAN                                     -->
+            <!-- =============================================================== -->
+            <div id="section-tujuan" class="tab-panel hidden space-y-6">
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-royal-600">Modul 02</span>
+                            <h2 class="font-display font-bold text-2xl text-navy-900">Tujuan Kegiatan Pengimbasan</h2>
+                        </div>
+                    </div>
+
+                    <p class="text-slate-600 leading-relaxed mb-6">
+                        Kegiatan pengimbasan di <strong>SDN 1 Bulok</strong> ini bertujuan membekali guru rekan sejawat dengan keterampilan praktis mengintegrasikan <em>Artificial Intelligence</em> (AI) sebagai asisten cerdas dalam merancang perangkat ajar dan media pembelajaran interaktif yang menarik bagi siswa Sekolah Dasar.
+                    </p>
+
+                    <h3 class="font-display font-bold text-lg text-navy-900 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-award text-amber-500"></i> 6 Kompetensi Utama yang Akan Diperoleh Peserta:
+                    </h3>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-start gap-3.5 hover:border-electric-400 transition-colors">
+                            <span class="w-8 h-8 rounded-xl bg-navy-900 text-white font-bold text-sm flex items-center justify-center shrink-0">1</span>
+                            <div>
+                                <h4 class="font-bold text-navy-900">Menyusun Prompt Efektif dengan ChatGPT</h4>
+                                <p class="text-sm text-slate-600 mt-0.5">Mampu merancang instruksi (prompt) terstruktur untuk menghasilkan ide dan kerangka media ajar SD.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-start gap-3.5 hover:border-electric-400 transition-colors">
+                            <span class="w-8 h-8 rounded-xl bg-navy-900 text-white font-bold text-sm flex items-center justify-center shrink-0">2</span>
+                            <div>
+                                <h4 class="font-bold text-navy-900">Membuat MPI Menggunakan Gemini AI</h4>
+                                <p class="text-sm text-slate-600 mt-0.5">Mampu menghasilkan aplikasi Media Pembelajaran Interaktif (MPI) berbasis web yang siap digunakan di kelas.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-start gap-3.5 hover:border-electric-400 transition-colors">
+                            <span class="w-8 h-8 rounded-xl bg-navy-900 text-white font-bold text-sm flex items-center justify-center shrink-0">3</span>
+                            <div>
+                                <h4 class="font-bold text-navy-900">Membuat RPM Menggunakan Gemini AI</h4>
+                                <p class="text-sm text-slate-600 mt-0.5">Mampu menyusun Rencana Pembelajaran Mendalam (RPM) yang selaras dengan fase dan karakteristik murid SD.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-start gap-3.5 hover:border-electric-400 transition-colors">
+                            <span class="w-8 h-8 rounded-xl bg-navy-900 text-white font-bold text-sm flex items-center justify-center shrink-0">4</span>
+                            <div>
+                                <h4 class="font-bold text-navy-900">Membuat Storybook Digital dengan Gemini AI</h4>
+                                <p class="text-sm text-slate-600 mt-0.5">Mampu menciptakan buku cerita digital bergambar dan bernarasi untuk penguatan literasi dan karakter siswa.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-start gap-3.5 hover:border-electric-400 transition-colors">
+                            <span class="w-8 h-8 rounded-xl bg-navy-900 text-white font-bold text-sm flex items-center justify-center shrink-0">5</span>
+                            <div>
+                                <h4 class="font-bold text-navy-900">Mengunggah Hasil Karya Melalui GitHub</h4>
+                                <p class="text-sm text-slate-600 mt-0.5">Mampu menyimpan file kode HTML hasil karya ke dalam repository GitHub secara aman dan terorganisir.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-start gap-3.5 hover:border-electric-400 transition-colors">
+                            <span class="w-8 h-8 rounded-xl bg-navy-900 text-white font-bold text-sm flex items-center justify-center shrink-0">6</span>
+                            <div>
+                                <h4 class="font-bold text-navy-900">Membagikan Tautan Media Pembelajaran</h4>
+                                <p class="text-sm text-slate-600 mt-0.5">Mampu memublikasikan karya lewat GitHub Pages menjadi tautan online yang mudah diakses peserta didik.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- =============================================================== -->
+            <!-- MENU 3: MATERI CHATGPT & LATIHAN PROMPT                         -->
+            <!-- =============================================================== -->
+            <div id="section-chatgpt" class="tab-panel hidden space-y-6">
+                <!-- Header Materi 1 -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-robot"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Materi 1</span>
+                            <h2 class="font-display font-bold text-2xl text-navy-900">Membuat Prompt Efektif dengan ChatGPT</h2>
+                        </div>
+                    </div>
+
+                    <!-- Konsep Dasar -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                            <h3 class="font-bold text-navy-900 mb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-brain text-royal-600"></i> 1. Apa itu AI?
+                            </h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                <strong>Artificial Intelligence (AI)</strong> atau Kecerdasan Buatan adalah teknologi komputer yang dirancang untuk meniru kemampuan berpikir manusia, seperti memahami bahasa, menganalisis informasi, dan membantu menyelesaikan tugas secara cepat.
+                            </p>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                            <h3 class="font-bold text-navy-900 mb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-comments text-emerald-600"></i> 2. Apa itu ChatGPT?
+                            </h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                <strong>ChatGPT</strong> adalah asisten AI berbasis percakapan teks yang mampu menjawab pertanyaan, menyusun draf perangkat ajar, membuat soal, hingga merancang draf <em>prompt</em> terperinci untuk kebutuhan pembelajaran.
+                            </p>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                            <h3 class="font-bold text-navy-900 mb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-terminal text-electric-600"></i> 3. Pengertian Prompt
+                            </h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                <strong>Prompt</strong> adalah perintah, instruksi, atau pertanyaan yang kita ketikkan kepada AI. Semakin jelas dan spesifik <em>prompt</em> yang diberikan guru, semakin akurat dan berkualitas hasil yang dibuat oleh AI.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Manfaat & Ciri Prompt Baik -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="p-5 rounded-2xl bg-blue-50/70 border border-blue-200">
+                            <h3 class="font-display font-bold text-base text-navy-900 mb-3">
+                                <i class="fa-solid fa-circle-check text-blue-600 mr-1.5"></i> Manfaat ChatGPT bagi Guru SD
+                            </h3>
+                            <ul class="space-y-2 text-sm text-slate-700">
+                                <li>&bull; Menghemat waktu dalam menyusun ide kegiatan belajar mengajar yang kreatif.</li>
+                                <li>&bull; Membantu menyusun bank soal evaluasi (Pilihan Ganda, Isian, Uraian) beserta kunci jawaban.</li>
+                                <li>&bull; Menyederhanakan materi kompleks agar mudah dipahami siswa SD (Fase A, B, dan C).</li>
+                                <li>&bull; Menjadi partner diskusi untuk merancang <em>prompt</em> pembuatan aplikasi MPI.</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-purple-50/70 border border-purple-200">
+                            <h3 class="font-display font-bold text-base text-navy-900 mb-3">
+                                <i class="fa-solid fa-star text-royal-600 mr-1.5"></i> Ciri-Ciri Prompt yang Baik
+                            </h3>
+                            <ul class="space-y-2 text-sm text-slate-700">
+                                <li>&bull; <strong>Spesifik & Jelas:</strong> Menyebutkan kelas, mata pelajaran, dan topik secara tegas.</li>
+                                <li>&bull; <strong>Terstruktur:</strong> Memuat komponen atau bagian-bagian yang diminta secara berurutan.</li>
+                                <li>&bull; <strong>Kontekstual:</strong> Disesuaikan dengan tingkat usia dan bahasa siswa SD.</li>
+                                <li>&bull; <strong>Menentukan Format:</strong> Menjelaskan bentuk keluaran (tabel, kuis, kode HTML, cerita, dll).</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Formula 5 Komponen Prompt -->
+                    <div class="p-6 rounded-2xl bg-navy-900 text-white">
+                        <h3 class="font-display font-bold text-lg text-electric-400 mb-1">
+                            Formula 5 Langkah Menyusun Prompt Efektif (P-K-T-D-H)
+                        </h3>
+                        <p class="text-xs text-slate-300 mb-4">Gunakan rumus ini setiap kali Bapak/Ibu guru memberikan perintah kepada ChatGPT atau Gemini AI:</p>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-5 gap-3">
+                            <div class="p-3.5 rounded-xl bg-navy-800 border border-navy-700">
+                                <span class="text-xs font-bold text-amber-300 block">1. PERAN</span>
+                                <p class="text-xs text-slate-200 mt-1">AI berperan sebagai siapa? (Misal: Ahli pengembang MPI SD).</p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-navy-800 border border-navy-700">
+                                <span class="text-xs font-bold text-electric-400 block">2. KONTEKS</span>
+                                <p class="text-xs text-slate-200 mt-1">Latar belakang kebutuhan guru, kelas, mapel, dan karakteristik siswa.</p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-navy-800 border border-navy-700">
+                                <span class="text-xs font-bold text-emerald-400 block">3. TUGAS</span>
+                                <p class="text-xs text-slate-200 mt-1">Apa produk utama yang harus dibuat oleh AI?</p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-navy-800 border border-navy-700">
+                                <span class="text-xs font-bold text-purple-400 block">4. DETAIL</span>
+                                <p class="text-xs text-slate-200 mt-1">Ketentuan fitur, menu, bahasa sederhana, dan aturan khusus.</p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-navy-800 border border-navy-700">
+                                <span class="text-xs font-bold text-pink-400 block">5. HASIL</span>
+                                <p class="text-xs text-slate-200 mt-1">Format keluaran yang diinginkan (Misal: Kode HTML siap pakai).</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contoh Prompt Siap Pakai -->
+                    <div class="p-5 rounded-2xl bg-amber-50 border border-amber-200">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-800">
+                                <i class="fa-solid fa-lightbulb mr-1"></i> Contoh Prompt Unggulan untuk Guru SD:
+                            </span>
+                            <button onclick="copyText('sample-prompt-1')" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors">
+                                <i class="fa-regular fa-copy"></i> Salin Contoh Prompt
+                            </button>
+                        </div>
+                        <p id="sample-prompt-1" class="text-sm sm:text-base font-medium text-slate-800 bg-white p-4 rounded-xl border border-amber-200/80 leading-relaxed">
+                            "Bertindaklah sebagai ahli pengembang media pembelajaran. Buatkan media pembelajaran interaktif untuk siswa kelas 3 SD pada mata pelajaran IPAS dengan materi mengenal uang. Lengkapi dengan materi, simulasi, game, LKPD, evaluasi, ilustrasi, dan suara narasi. Gunakan bahasa sederhana dan tampilan menarik."
+                        </p>
+                    </div>
+                </div>
+
+                <!-- LATIHAN INTERAKTIF MENYUSUN PROMPT -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border-2 border-royal-200">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-royal-600 text-white flex items-center justify-center">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-xl text-navy-900">Lab Latihan Interaktif: Rakit Prompt Anda Sendiri!</h3>
+                            <p class="text-xs text-slate-500">Isi 5 kolom formula di bawah ini untuk otomatis merangkai prompt siap salin ke ChatGPT/Gemini AI.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label class="block text-xs font-bold text-navy-900 mb-1">1. Peran AI</label>
+                            <input type="text" id="pb-peran" oninput="buildInteractivePrompt()" placeholder="Contoh: Ahli pengembang media pembelajaran SD" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-royal-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-navy-900 mb-1">2. Konteks (Kelas, Mapel, Materi)</label>
+                            <input type="text" id="pb-konteks" oninput="buildInteractivePrompt()" placeholder="Contoh: Siswa kelas 4 SD, IPAS, Siklus Air" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-royal-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-navy-900 mb-1">3. Tugas Utama</label>
+                            <input type="text" id="pb-tugas" oninput="buildInteractivePrompt()" placeholder="Contoh: Buatkan Media Pembelajaran Interaktif (MPI)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-royal-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-navy-900 mb-1">4. Detail Fitur & Gaya Bahasa</label>
+                            <input type="text" id="pb-detail" oninput="buildInteractivePrompt()" placeholder="Contoh: Lengkap dengan materi, kuis game, bahasa ramah anak SD" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-royal-500">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-bold text-navy-900 mb-1">5. Format Hasil Keluaran</label>
+                            <input type="text" id="pb-hasil" oninput="buildInteractivePrompt()" placeholder="Contoh: Hasilkan dalam satu file kode HTML lengkap yang responsif dan siap dijalankan" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-royal-500">
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-slate-900 text-slate-100 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-semibold text-electric-400"><i class="fa-solid fa-code mr-1"></i> Pratinjau Prompt Rakitan Anda:</span>
+                            <button onclick="copyText('pb-output')" class="px-3 py-1.5 rounded-lg bg-electric-500 hover:bg-electric-600 text-white text-xs font-bold flex items-center gap-1.5 transition-colors">
+                                <i class="fa-regular fa-copy"></i> Salin Prompt Rakitan
+                            </button>
+                        </div>
+                        <p id="pb-output" class="text-sm text-slate-200 leading-relaxed min-h-[3rem] bg-slate-800/80 p-3.5 rounded-xl border border-slate-700">
+                            Bertindaklah sebagai ahli pengembang media pembelajaran SD. Untuk kebutuhan pembelajaran siswa kelas 4 SD mata pelajaran IPAS materi Siklus Air, buatkan Media Pembelajaran Interaktif (MPI). Lengkapi dengan materi, kuis game, bahasa ramah anak SD. Hasilkan dalam satu file kode HTML lengkap yang responsif dan siap dijalankan.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- =============================================================== -->
+            <!-- MENU 4: MATERI GEMINI AI                                        -->
+            <!-- =============================================================== -->
+            <div id="section-gemini" class="tab-panel hidden space-y-6">
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Materi 2</span>
+                            <h2 class="font-display font-bold text-2xl text-navy-900">Mengenal & Mengoptimalkan Gemini AI</h2>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="space-y-4">
+                            <div class="p-5 rounded-2xl bg-indigo-50/70 border border-indigo-200">
+                                <h3 class="font-bold text-navy-900 text-base mb-1.5">1. Apa itu Gemini AI?</h3>
+                                <p class="text-sm text-slate-700 leading-relaxed">
+                                    <strong>Gemini AI</strong> adalah kecerdasan buatan multimodal canggih yang dikembangkan oleh Google. Gemini mampu memahami teks, gambar, suara, hingga menghasilkan kode pemrograman aplikasi web interaktif (HTML/CSS/JS) secara utuh dan cepat.
+                                </p>
+                            </div>
+
+                            <div class="p-5 rounded-2xl bg-sky-50/70 border border-sky-200">
+                                <h3 class="font-bold text-navy-900 text-base mb-1.5">2. Fungsi Gemini AI dalam Pendidikan</h3>
+                                <ul class="text-sm text-slate-700 space-y-1.5">
+                                    <li>&bull; <strong>Generator Aplikasi MPI:</strong> Mengubah perintah teks menjadi aplikasi belajar interaktif lengkap dengan kuis dan animasi.</li>
+                                    <li>&bull; <strong>Penyusun Perangkat Ajar:</strong> Menyusun Rencana Pembelajaran Mendalam (RPM), LKPD, dan rubrik penilaian.</li>
+                                    <li>&bull; <strong>Kreator Konten Literasi:</strong> Membuat naskah <em>Storybook</em> digital dan ide ilustrasi visual untuk siswa SD.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Panduan Langkah Penggunaan Gemini -->
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                            <h3 class="font-display font-bold text-base text-navy-900">
+                                <i class="fa-solid fa-list-ol text-royal-600 mr-1.5"></i> Langkah Menggunakan Gemini AI
+                            </h3>
+                            <ol class="space-y-2.5 text-sm text-slate-700">
+                                <li class="flex gap-2.5">
+                                    <span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0">1</span>
+                                    <span><strong>Cara Membuka:</strong> Buka browser (Chrome), kunjungi alamat resmi <code class="bg-slate-200 px-1.5 py-0.5 rounded text-indigo-800 font-semibold">gemini.google.com</code>, lalu masuk menggunakan akun Google (Gmail).</span>
+                                </li>
+                                <li class="flex gap-2.5">
+                                    <span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0">2</span>
+                                    <span><strong>Memberikan Perintah:</strong> Tempelkan (<em>Paste</em>) <em>prompt</em> yang sudah dirakit di ChatGPT ke kolom ketik Gemini AI, lalu tekan Enter/Kirim.</span>
+                                </li>
+                                <li class="flex gap-2.5">
+                                    <span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0">3</span>
+                                    <span><strong>Menghasilkan Konten & Aplikasi:</strong> Tunggu beberapa detik hingga Gemini selesai menuliskan kode HTML atau dokumen perangkat ajar. Gunakan tombol <em>Preview/Canvas</em> untuk melihat hasilnya langsung.</span>
+                                </li>
+                                <li class="flex gap-2.5">
+                                    <span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0">4</span>
+                                    <span><strong>Memperbaiki Hasil (Iterasi):</strong> Jika ada tombol yang kurang pas atau warna yang ingin diubah, cukup ketik perintah lanjutan seperti: <em>"Tolong perbesar ukuran huruf untuk siswa kelas 2 SD dan tambahkan tombol skor."</em></span>
+                                </li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <!-- Demonstrasi Simulasi Chat Gemini -->
+                    <div class="rounded-2xl border border-slate-300 overflow-hidden shadow-sm">
+                        <div class="bg-navy-900 text-white px-5 py-3 flex items-center justify-between">
+                            <span class="text-xs font-bold flex items-center gap-2">
+                                <i class="fa-solid fa-desktop text-electric-400"></i> Simulasi Demonstrasi Penggunaan Gemini AI
+                            </span>
+                            <span class="text-[11px] bg-indigo-600 px-2.5 py-0.5 rounded-full">Interaktif</span>
+                        </div>
+                        <div class="p-5 bg-slate-100 space-y-4">
+                            <div class="flex justify-end">
+                                <div class="max-w-xl bg-indigo-600 text-white p-3.5 rounded-2xl rounded-tr-none text-sm shadow">
+                                    <span class="text-[10px] uppercase tracking-wider text-indigo-200 block mb-1">Perintah Guru:</span>
+                                    "Buatkan kuis interaktif 3 soal tentang Bagian-Bagian Tumbuhan untuk kelas 4 SD lengkap dengan skor otomatis dalam format HTML."
+                                </div>
+                            </div>
+                            <div class="flex justify-start">
+                                <div class="max-w-xl bg-white text-slate-800 p-4 rounded-2xl rounded-tl-none text-sm border border-slate-200 shadow-sm space-y-2">
+                                    <span class="text-[10px] uppercase tracking-wider text-royal-600 font-bold flex items-center gap-1">
+                                        <i class="fa-solid fa-sparkles"></i> Respons Gemini AI:
+                                    </span>
+                                    <p>Tentu, Bapak/Ibu Guru! Berikut adalah kode aplikasi kuis interaktif Bagian-Bagian Tumbuhan untuk siswa kelas 4 SD yang siap dijalankan dan diunduh menjadi file <code class="text-xs bg-slate-100 px-1 py-0.5 rounded">index.html</code>.</p>
+                                    <div class="p-2.5 rounded-xl bg-slate-900 text-emerald-400 font-mono text-xs overflow-x-auto">
+                                        &lt;!DOCTYPE html&gt;&lt;html&gt;&lt;title&gt;Kuis Tumbuhan Kelas 4&lt;/title&gt;... &lt;!-- Kode Siap Pakai --&gt;
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Peringatan Verifikasi Pedagogis -->
+                    <div class="p-4 rounded-2xl bg-rose-50 border-l-4 border-rose-500 flex items-start gap-3">
+                        <i class="fa-solid fa-triangle-exclamation text-rose-600 text-lg mt-0.5"></i>
+                        <div class="text-sm text-rose-950">
+                            <strong>Pentingnya Memeriksa Kembali Hasil AI (Human-in-the-Loop):</strong>
+                            AI adalah alat bantu, bukan pengganti peran guru. Bapak/Ibu guru wajib memeriksa kebenaran konsep materi, kesesuaian ejaan Bahasa Indonesia, kunci jawaban soal, serta kecocokan dengan karakter siswa SD sebelum digunakan di kelas.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- =============================================================== -->
+            <!-- MENU 5: PRAKTIK MEMBUAT MPI                                     -->
+            <!-- =============================================================== -->
+            <div id="section-mpi" class="tab-panel hidden space-y-6">
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-laptop-code"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-sky-600">Materi 3</span>
+                            <h2 class="font-display font-bold text-2xl text-navy-900">Langkah Membuat Media Pembelajaran Interaktif (MPI)</h2>
+                        </div>
+                    </div>
+
+                    <!-- 8 Langkah Sistematis -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                            <span class="text-xs font-bold text-royal-600">LANGKAH 1</span>
+                            <h4 class="font-bold text-navy-900 mt-1">Tentukan Mata Pelajaran</h4>
+                            <p class="text-xs text-slate-600 mt-1">Pilih mapel spesifik (IPAS, Matematika, Bahasa Indonesia, Pendidikan Pancasila, dll).</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                            <span class="text-xs font-bold text-royal-600">LANGKAH 2</span>
+                            <h4 class="font-bold text-navy-900 mt-1">Materi & Submateri</h4>
+                            <p class="text-xs text-slate-600 mt-1">Fokuskan pada satu pokok bahasan agar tampilan MPI tidak terlalu padat.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                            <span class="text-xs font-bold text-royal-600">LANGKAH 3</span>
+                            <h4 class="font-bold text-navy-900 mt-1">Sasaran Siswa</h4>
+                            <p class="text-xs text-slate-600 mt-1">Tentukan jenjang kelas (misal: Kelas 3 SD) untuk menyesuaikan ukuran font & bahasa.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                            <span class="text-xs font-bold text-royal-600">LANGKAH 4</span>
+                            <h4 class="font-bold text-navy-900 mt-1">Susun Prompt di ChatGPT</h4>
+                            <p class="text-xs text-slate-600 mt-1">Rancang instruksi detail mencakup seluruh menu yang diinginkan di dalam MPI.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                            <span class="text-xs font-bold text-electric-600">LANGKAH 5</span>
+                            <h4 class="font-bold text-navy-900 mt-1">Salin ke Gemini AI</h4>
+                            <p class="text-xs text-slate-600 mt-1">Tempelkan prompt ke Gemini AI dan aktifkan fitur Canvas/Code jika tersedia.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                            <span class="text-xs font-bold text-electric-600">LANGKAH 6</span>
+                            <h4 class="font-bold text-navy-900 mt-1">Generate Aplikasi MPI</h4>
+                            <p class="text-xs text-slate-600 mt-1">Minta Gemini membuat aplikasi lengkap dalam satu file HTML mandiri.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                            <span class="text-xs font-bold text-electric-600">LANGKAH 7</span>
+                            <h4 class="font-bold text-navy-900 mt-1">Uji Tampilan & Fungsi</h4>
+                            <p class="text-xs text-slate-600 mt-1">Klik semua tombol menu, simulasi, kuis, dan cek tampilannya di layar HP maupun laptop.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                            <span class="text-xs font-bold text-electric-600">LANGKAH 8</span>
+                            <h4 class="font-bold text-navy-900 mt-1">Revisi Hingga Siap</h4>
+                            <p class="text-xs text-slate-600 mt-1">Minta perbaikan jika ada bug, lalu simpan hasilnya dengan nama <code class="font-bold">index.html</code>.</p>
+                        </div>
+                    </div>
+
+                    <!-- Struktur Standar MPI & Ilustrasi Tampilan -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center pt-2">
+                        <div class="lg:col-span-5 space-y-3">
+                            <h3 class="font-display font-bold text-lg text-navy-900">
+                                Struktur Menu Ideal MPI untuk Siswa SD:
+                            </h3>
+                            <p class="text-sm text-slate-600">
+                                Agar pembelajaran bermakna dan menyeluruh, pastikan prompt MPI memuat 7 menu utama berikut:
+                            </p>
+                            <div class="grid grid-cols-2 gap-2.5 text-sm">
+                                <div class="p-2.5 rounded-xl bg-blue-50 text-blue-900 font-semibold flex items-center gap-2">
+                                    <i class="fa-solid fa-book-open text-blue-600"></i> 1. Materi
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-purple-50 text-purple-900 font-semibold flex items-center gap-2">
+                                    <i class="fa-solid fa-vr-cardboard text-purple-600"></i> 2. Simulasi
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-emerald-50 text-emerald-900 font-semibold flex items-center gap-2">
+                                    <i class="fa-solid fa-flask text-emerald-600"></i> 3. Praktikum
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-amber-50 text-amber-900 font-semibold flex items-center gap-2">
+                                    <i class="fa-solid fa-gamepad text-amber-600"></i> 4. Game Edukasi
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-rose-50 text-rose-900 font-semibold flex items-center gap-2">
+                                    <i class="fa-solid fa-file-pen text-rose-600"></i> 5. LKPD Digital
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-indigo-50 text-indigo-900 font-semibold flex items-center gap-2">
+                                    <i class="fa-solid fa-list-check text-indigo-600"></i> 6. Evaluasi
+                                </div>
+                                <div class="col-span-2 p-2.5 rounded-xl bg-slate-100 text-slate-900 font-semibold flex items-center gap-2">
+                                    <i class="fa-solid fa-id-card text-slate-600"></i> 7. Profil Pengembang (Identitas Guru & Sekolah)
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mockup Ilustrasi Tampilan MPI Interaktif -->
+                        <div class="lg:col-span-7">
+                            <div class="rounded-2xl border-2 border-navy-800 bg-navy-950 p-3 shadow-xl">
+                                <!-- Browser Top Dots -->
+                                <div class="flex items-center justify-between pb-2.5 px-2 border-b border-slate-800">
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                                        <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                                        <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                                    </div>
+                                    <span class="text-[11px] text-slate-400 font-mono">Contoh Ilustrasi Tampilan MPI Siswa SD</span>
+                                    <span class="text-[11px] text-electric-400"><i class="fa-solid fa-volume-high"></i> Audio Aktif</span>
+                                </div>
+                                <!-- Mockup Screen -->
+                                <div class="mt-3 rounded-xl bg-gradient-to-br from-sky-50 to-indigo-50 p-4 text-slate-800 space-y-3">
+                                    <div class="flex items-center justify-between bg-navy-900 text-white px-3.5 py-2 rounded-lg">
+                                        <span class="text-xs font-bold">IPAS KELAS 3 SD: MENGENAL NILAI UANG</span>
+                                        <span class="text-[10px] bg-amber-400 text-navy-950 font-bold px-2 py-0.5 rounded">Skor: 100</span>
+                                    </div>
+                                    <!-- Mini Nav -->
+                                    <div class="flex flex-wrap gap-1.5 text-[10px] font-bold">
+                                        <span class="px-2 py-1 rounded bg-blue-600 text-white">Materi</span>
+                                        <span class="px-2 py-1 rounded bg-white border border-slate-200">Simulasi Belanja</span>
+                                        <span class="px-2 py-1 rounded bg-white border border-slate-200">Praktikum</span>
+                                        <span class="px-2 py-1 rounded bg-white border border-slate-200">Game</span>
+                                        <span class="px-2 py-1 rounded bg-white border border-slate-200">LKPD</span>
+                                        <span class="px-2 py-1 rounded bg-white border border-slate-200">Evaluasi</span>
+                                        <span class="px-2 py-1 rounded bg-white border border-slate-200">Profil</span>
+                                    </div>
+                                    <!-- Simulated Content Box -->
+                                    <div class="grid grid-cols-2 gap-3 bg-white p-3 rounded-xl border border-slate-200">
+                                        <div class="space-y-1.5">
+                                            <span class="text-[10px] font-bold text-emerald-600 uppercase">Simulasi Interaktif</span>
+                                            <p class="text-xs font-bold text-navy-900">Hitung Total Belanja Buku & Pensil!</p>
+                                            <p class="text-[11px] text-slate-600">Klik pecahan uang Rp2.000 + Rp5.000 untuk membayar di kasir virtual.</p>
+                                        </div>
+                                        <div class="flex items-center justify-center gap-2 bg-amber-50 rounded-lg p-2 border border-amber-200">
+                                            <div class="px-2 py-3 rounded bg-emerald-600 text-white font-bold text-[10px] shadow">Rp 2.000</div>
+                                            <div class="px-2 py-3 rounded bg-amber-600 text-white font-bold text-[10px] shadow">Rp 5.000</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- =============================================================== -->
+            <!-- MENU 6: MEMBUAT RPM DAN STORYBOOK                               -->
+            <!-- =============================================================== -->
+            <div id="section-rpm-storybook" class="tab-panel hidden space-y-6">
+                
+                <!-- BAGIAN A: MATERI 4 - MEMBUAT RPM MENGGUNAKAN GEMINI AI -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-file-signature"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-purple-600">Materi 4</span>
+                            <h2 class="font-display font-bold text-2xl text-navy-900">Membuat Rencana Pembelajaran Mendalam (RPM) dengan Gemini AI</h2>
+                        </div>
+                    </div>
+
+                    <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                        <strong>Rencana Pembelajaran Mendalam (RPM)</strong> menekankan pada pengalaman belajar yang berkesadaran (<em>mindful</em>), bermakna (<em>meaningful</em>), dan menggembirakan (<em>joyful</em>). Gemini AI dapat membantu guru menyusun struktur RPM secara sistematis melalui <strong>10 tahapan</strong> berikut:
+                    </p>
+
+                    <!-- 10 Tahapan RPM -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                            <strong class="text-royal-700 block mb-0.5">1. Identitas Sekolah</strong>
+                            Nama sekolah (SDN 1 Bulok), nama penyusun, dan tahun ajaran.
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                            <strong class="text-royal-700 block mb-0.5">2. Mapel & Kelas</strong>
+                            Menentukan mata pelajaran dan jenjang kelas (Kelas 1–6 SD).
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                            <strong class="text-royal-700 block mb-0.5">3. Fase & Semester</strong>
+                            Fase A (Kls 1-2), Fase B (Kls 3-4), atau Fase C (Kls 5-6) serta semester.
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                            <strong class="text-royal-700 block mb-0.5">4. Capaian & Tujuan</strong>
+                            Capaian Pembelajaran (CP) dan Tujuan Pembelajaran (TP) yang terukur.
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                            <strong class="text-royal-700 block mb-0.5">5. Materi Pokok</strong>
+                            Ruang lingkup materi esensial yang akan dipelajari siswa.
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                            <strong class="text-royal-700 block mb-0.5">6. Model & Metode</strong>
+                            Misal: <em>Problem Based Learning</em> (PBL), diskusi, eksperimen, permainan.
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                            <strong class="text-royal-700 block mb-0.5">7. Pengalaman Belajar</strong>
+                            Tahap Memahami, Mengaplikasi, dan Merefleksi secara mendalam.
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                            <strong class="text-royal-700 block mb-0.5">8. Kegiatan Belajar</strong>
+                            Rincian Kegiatan Awal (Apersepsi), Kegiatan Inti, dan Penutup.
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                            <strong class="text-royal-700 block mb-0.5">9. Asesmen</strong>
+                            Asesmen awal (diagnostik), formatif (proses), dan sumatif + rubrik.
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                            <strong class="text-royal-700 block mb-0.5">10. Telaah & Revisi</strong>
+                            Memeriksa dan menyesuaikan hasil RPM dengan kondisi nyata kelas.
+                        </div>
+                    </div>
+
+                    <!-- Contoh Prompt Siap Pakai RPM -->
+                    <div class="p-5 rounded-2xl bg-purple-50 border border-purple-200">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-purple-900">
+                                <i class="fa-solid fa-copy mr-1"></i> Contoh Prompt Siap Pakai Membuat RPM SD:
+                            </span>
+                            <button onclick="copyText('prompt-rpm-sample')" class="px-3 py-1.5 rounded-lg bg-royal-600 hover:bg-royal-700 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors">
+                                <i class="fa-regular fa-copy"></i> Salin Prompt RPM
+                            </button>
+                        </div>
+                        <p id="prompt-rpm-sample" class="text-sm text-slate-800 bg-white p-4 rounded-xl border border-purple-200 leading-relaxed">
+                            "Bertindaklah sebagai pakar kurikulum Sekolah Dasar. Buatkan Rencana Pembelajaran Mendalam (RPM) lengkap untuk SDN 1 Bulok pada mata pelajaran IPAS Kelas 4 Fase B Semester 1 dengan materi Perubahan Wujud Benda. Sertakan: (1) Identitas sekolah, (2) Capaian dan Tujuan Pembelajaran, (3) Model pembelajaran Problem Based Learning, (4) Pengalaman belajar mendalam yang berkesadaran, bermakna, dan menggembirakan meliputi kegiatan awal, inti (memahami, mengaplikasi, merefleksi), dan penutup, serta (5) Asesmen formatif, sumatif, dan LKPD sederhana."
+                        </p>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-amber-50 border-l-4 border-amber-500 text-sm text-amber-950">
+                        <strong>Catatan Profesional Guru:</strong> Hasil RPM dari Gemini AI merupakan draf awal yang sangat membantu, namun <strong>wajib diperiksa dan disesuaikan kembali</strong> dengan struktur kurikulum yang berlaku, karakteristik unik peserta didik, serta sarana prasarana di sekolah masing-masing.
+                    </div>
+                </div>
+
+                <!-- BAGIAN B: MATERI 5 - MEMBUAT STORYBOOK MENGGUNAKAN GEMINI AI -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-2xl bg-pink-100 text-pink-700 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-book-open-reader"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-pink-600">Materi 5</span>
+                            <h2 class="font-display font-bold text-2xl text-navy-900">Membuat Storybook Digital untuk Siswa SD</h2>
+                        </div>
+                    </div>
+
+                    <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                        <strong>Storybook Digital</strong> adalah buku cerita bergambar interaktif yang sangat efektif untuk menanamkan nilai karakter dan pemahaman konsep pada siswa Sekolah Dasar. Berikut <strong>10 tahapan</strong> pembuatannya:
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                            <p><strong>1. Menentukan Tema Cerita:</strong> Pilih tema yang dekat dengan keseharian anak SD.</p>
+                            <p><strong>2. Tujuan Pendidikan Karakter:</strong> Tetapkan pesan moral atau tujuan pembelajaran yang ingin dicapai.</p>
+                            <p><strong>3. Menentukan Tokoh:</strong> Buat nama dan sifat tokoh yang ramah anak (misal: Budi, Sari, Kiko si Kancil).</p>
+                            <p><strong>4. Menyusun Alur Cerita:</strong> Rancang bagian pengenalan, munculnya masalah sederhana, hingga solusi/amanat.</p>
+                            <p><strong>5. Menentukan Jumlah Halaman:</strong> Idealnya 6–10 halaman agar fokus siswa tetap terjaga.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                            <p><strong>6. Membuat Prompt di ChatGPT:</strong> Minta ChatGPT menyusun naskah cerita per halaman beserta deskripsi gambarnya.</p>
+                            <p><strong>7. Memasukkan Prompt ke Gemini AI:</strong> Minta Gemini membuat aplikasi <em>flipbook/storybook</em> interaktif berbasis HTML.</p>
+                            <p><strong>8. Membuat Ilustrasi Setiap Halaman:</strong> Gunakan fitur pembuat gambar AI atau ilustrasi vektor/SVG di setiap halaman.</p>
+                            <p><strong>9. Konsistensi Karakter:</strong> Pastikan ciri fisik dan pakaian tokoh tetap sama dari halaman pertama hingga akhir.</p>
+                            <p><strong>10. Menambahkan Narasi & Audio:</strong> Sertakan fitur tombol baca suara (<em>Text-to-Speech</em>) untuk membantu siswa kelas rendah membaca.</p>
+                        </div>
+                    </div>
+
+                    <!-- 6 Pilihan Tema Storybook SD -->
+                    <div>
+                        <h4 class="font-display font-bold text-base text-navy-900 mb-3">
+                            <i class="fa-solid fa-palette text-pink-600 mr-1.5"></i> Inspirasi Tema Storybook Digital Siswa SD (Klik tema untuk melihat contoh prompt):
+                        </h4>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+                            <button onclick="selectStoryTheme('Menjaga Kebersihan Lingkungan')" class="p-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 text-xs font-bold text-center transition-colors">
+                                <i class="fa-solid fa-leaf text-emerald-600 text-base block mb-1"></i> Kebersihan Lingkungan
+                            </button>
+                            <button onclick="selectStoryTheme('Bijak dalam Berbelanja')" class="p-3 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-xs font-bold text-center transition-colors">
+                                <i class="fa-solid fa-piggy-bank text-amber-600 text-base block mb-1"></i> Bijak Berbelanja
+                            </button>
+                            <button onclick="selectStoryTheme('Gemar Membaca')" class="p-3 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-900 text-xs font-bold text-center transition-colors">
+                                <i class="fa-solid fa-book text-blue-600 text-base block mb-1"></i> Gemar Membaca
+                            </button>
+                            <button onclick="selectStoryTheme('Gotong Royong')" class="p-3 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-200 text-purple-900 text-xs font-bold text-center transition-colors">
+                                <i class="fa-solid fa-hands-holding-circle text-purple-600 text-base block mb-1"></i> Gotong Royong
+                            </button>
+                            <button onclick="selectStoryTheme('Hidup Sehat')" class="p-3 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-900 text-xs font-bold text-center transition-colors">
+                                <i class="fa-solid fa-heart-pulse text-rose-600 text-base block mb-1"></i> Hidup Sehat
+                            </button>
+                            <button onclick="selectStoryTheme('Menghargai Perbedaan')" class="p-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-900 text-xs font-bold text-center transition-colors">
+                                <i class="fa-solid fa-people-group text-indigo-600 text-base block mb-1"></i> Menghargai Perbedaan
+                            </button>
+                        </div>
+
+                        <div class="mt-3 p-4 rounded-2xl bg-slate-900 text-slate-100">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="text-xs font-bold text-pink-400">Prompt Storybook Siap Salin:</span>
+                                <button onclick="copyText('story-prompt-box')" class="px-2.5 py-1 rounded bg-pink-600 hover:bg-pink-700 text-white text-xs font-semibold">
+                                    <i class="fa-regular fa-copy mr-1"></i> Salin
+                                </button>
+                            </div>
+                            <p id="story-prompt-box" class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                                "Bertindaklah sebagai penulis buku cerita anak SD. Buatkan Storybook digital interaktif berbasis HTML terdiri dari 6 halaman dengan tema 'Menjaga Kebersihan Lingkungan'. Tokoh utama bernama Raka dan Sinta (siswa SD yang ceria, pertahankan konsistensi ciri tokoh di tiap halaman). Lengkapi setiap halaman dengan ilustrasi SVG menarik, tombol navigasi halaman berikutnya/sebelumnya, suara narasi otomatis berbahasa Indonesia, dan pesan moral di halaman terakhir."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- =============================================================== -->
+            <!-- MENU 7: PUBLIKASI MENGGUNAKAN GITHUB                            -->
+            <!-- =============================================================== -->
+            <div id="section-github" class="tab-panel hidden space-y-6">
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-2xl bg-slate-900 text-white flex items-center justify-center text-2xl">
+                            <i class="fa-brands fa-github"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Materi 6</span>
+                            <h2 class="font-display font-bold text-2xl text-navy-900">Publikasi Karya Menggunakan GitHub Pages</h2>
+                        </div>
+                    </div>
+
+                    <!-- Pengertian & Fungsi -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                            <h3 class="font-bold text-navy-900 mb-1.5"><i class="fa-brands fa-github mr-1.5"></i> Apa itu GitHub & GitHub Pages?</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                <strong>GitHub</strong> adalah platform penyimpanan proyek digital berbasis cloud. Melalui fitur gratis <strong>GitHub Pages</strong>, guru dapat mengubah file kode web hasil buatan Gemini AI menjadi sebuah situs web online dengan tautan yang dapat dibuka siswa di HP maupun laptop.
+                            </p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-blue-50/70 border border-blue-200">
+                            <h3 class="font-bold text-navy-900 mb-1.5"><i class="fa-solid fa-circle-info text-blue-600 mr-1.5"></i> Batasan Teknis Penting</h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                GitHub Pages digunakan untuk memublikasikan <strong>file web statis</strong> seperti <strong>HTML, CSS, dan JavaScript</strong> (termasuk MPI interaktif buatan Gemini AI), <strong>bukan</strong> untuk menjalankan sistem server <em>backend</em> atau <em>database</em> kompleks.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 15 Langkah Publikasi GitHub Pages -->
+                    <div>
+                        <h3 class="font-display font-bold text-lg text-navy-900 mb-4">
+                            Panduan Lengkap 15 Langkah Publikasi MPI ke GitHub Pages:
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                            <!-- Tahap 1-5 -->
+                            <div class="p-4 rounded-2xl border border-slate-200 bg-white space-y-2.5 shadow-sm">
+                                <span class="px-2.5 py-1 rounded-lg bg-navy-900 text-white text-xs font-bold inline-block">Tahap 1: Akun & Repository</span>
+                                <ol class="space-y-2 text-slate-700 text-xs sm:text-sm list-decimal list-inside">
+                                    <li><strong>Buat Akun GitHub:</strong> Buka <code class="bg-slate-100 px-1 rounded">github.com</code> dan daftar menggunakan email aktif (Sign Up).</li>
+                                    <li><strong>Masuk ke GitHub:</strong> Lakukan <em>Sign In</em> menggunakan username dan kata sandi Anda.</li>
+                                    <li><strong>Buat Repository Baru:</strong> Klik tanda <strong>+</strong> di pojok kanan atas, lalu pilih <strong>New repository</strong>.</li>
+                                    <li><strong>Beri Nama Repository:</strong> Ketik nama singkat tanpa spasi (contoh: <code class="bg-slate-100 px-1 rounded">media-ipas-kelas3</code>) dan pilih <strong>Public</strong>.</li>
+                                    <li>Klik tombol hijau <strong>Create repository</strong>.</li>
+                                </ol>
+                            </div>
+
+                            <!-- Tahap 6-10 -->
+                            <div class="p-4 rounded-2xl border border-slate-200 bg-white space-y-2.5 shadow-sm">
+                                <span class="px-2.5 py-1 rounded-lg bg-royal-600 text-white text-xs font-bold inline-block">Tahap 2: Unggah File index.html</span>
+                                <ol start="6" class="space-y-2 text-slate-700 text-xs sm:text-sm list-decimal list-inside">
+                                    <li><strong>Unggah File HTML:</strong> Klik tautan <em>uploading an existing file</em> (atau tombol <strong>Add file &rarr; Upload files</strong>).</li>
+                                    <li><strong>Wajib Bernama index.html:</strong> Pastikan file utama MPI hasil unduhan dari Gemini sudah diubah namanya menjadi <code class="bg-amber-100 text-amber-900 font-bold px-1.5 rounded">index.html</code>.</li>
+                                    <li>Tarik file <code class="font-bold">index.html</code> ke area unggah, lalu klik tombol hijau <strong>Commit changes</strong>.</li>
+                                    <li><strong>Buka Menu Settings:</strong> Klik tab <strong>Settings</strong> (ikon roda gigi) di bagian atas repository Anda.</li>
+                                    <li><strong>Pilih Menu Pages:</strong> Pada bilah samping kiri, klik menu <strong>Pages</strong>.</li>
+                                </ol>
+                            </div>
+
+                            <!-- Tahap 11-15 -->
+                            <div class="p-4 rounded-2xl border border-slate-200 bg-white space-y-2.5 shadow-sm">
+                                <span class="px-2.5 py-1 rounded-lg bg-electric-600 text-white text-xs font-bold inline-block">Tahap 3: Aktifkan & Bagikan Link</span>
+                                <ol start="11" class="space-y-2 text-slate-700 text-xs sm:text-sm list-decimal list-inside">
+                                    <li><strong>Atur Branch & Folder:</strong> Pada bagian <em>Build and deployment &rarr; Branch</em>, ubah <em>None</em> menjadi <strong>main</strong> dan pastikan folder terpilih <strong>/ (root)</strong>.</li>
+                                    <li><strong>Simpan Pengaturan:</strong> Klik tombol <strong>Save</strong> di sebelah kanannya.</li>
+                                    <li><strong>Dapatkan Alamat Link:</strong> Tunggu 1–2 menit lalu <em>refresh</em> halaman. Akan muncul kotak bertuliskan <em>"Your site is live at..."</em>.</li>
+                                    <li><strong>Uji Link di Browser:</strong> Klik tombol <strong>Visit site</strong> untuk memastikan MPI tampil sempurna.</li>
+                                    <li><strong>Bagikan Tautan:</strong> Salin alamat link tersebut dan bagikan ke grup WhatsApp guru atau siswa!</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contoh Format Tautan (Dengan Label CONTOH yang Jelas) -->
+                    <div class="p-5 rounded-2xl bg-navy-900 text-white space-y-3">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded bg-amber-400 text-navy-950 font-extrabold text-xs uppercase tracking-wider">
+                                CONTOH FORMAT TAUTAN
+                            </span>
+                            <span class="text-xs text-slate-300">(Bukan tautan akun aktif, hanya ilustrasi struktur URL GitHub Pages)</span>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-navy-950 border border-navy-700 font-mono text-sm sm:text-base text-electric-400 overflow-x-auto">
+                            https://username.github.io/nama-repository/
+                        </div>
+                        <p class="text-xs text-slate-300">
+                            <strong>Contoh Ilustrasi:</strong> Jika nama akun GitHub Anda adalah <code class="text-amber-300">guru-sdn1bulok</code> dan nama repository-nya adalah <code class="text-amber-300">mpi-mengenal-uang</code>, maka contoh alamat tautannya menjadi: <code class="text-emerald-300">https://guru-sdn1bulok.github.io/mpi-mengenal-uang/</code>
+                        </p>
+                    </div>
+
+                    <!-- 5 Tips Keamanan & Kualitas Publikasi -->
+                    <div class="p-5 rounded-2xl bg-emerald-50 border border-emerald-200">
+                        <h4 class="font-display font-bold text-base text-emerald-950 mb-2.5">
+                            <i class="fa-solid fa-shield-halved text-emerald-600 mr-1.5"></i> 5 Tips Penting Sebelum Membagikan Link GitHub Pages:
+                        </h4>
+                        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm text-emerald-900">
+                            <li><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i> Pastikan file utama bernama <strong>index.html</strong> (huruf kecil semua) di folder utama (root).</li>
+                            <li><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i> Pastikan seluruh gambar atau file pendukung lokal ikut diunggah jika tidak menyatu di HTML.</li>
+                            <li><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i> Selalu uji buka tautan melalui browser HP sebelum dibagikan kepada peserta didik.</li>
+                            <li><i class="fa-solid fa-triangle-exclamation text-rose-600 mr-1.5"></i> <strong>Jangan pernah</strong> mengunggah data pribadi siswa (NIK, alamat rumah, nilai rahasia) ke repository publik.</li>
+                            <li class="sm:col-span-2"><i class="fa-solid fa-triangle-exclamation text-rose-600 mr-1.5"></i> <strong>Jangan pernah</strong> mengunggah <em>API Key</em>, token rahasia, atau <em>password</em> ke dalam kode di GitHub publik.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- =============================================================== -->
+            <!-- MENU 8: PRAKTIK PESERTA & EVALUASI + REFLEKSI                   -->
+            <!-- =============================================================== -->
+            <!-- Catatan: Di menu atas, kita pisahkan Praktik Peserta & Evaluasi agar sesuai 9 menu utama -->
+            
+            <!-- SUB-HALAMAN KHUSUS: PRAKTIK PESERTA (Untuk kelengkapan Bagian M) -->
+            <div id="section-praktik-peserta" class="tab-panel hidden space-y-6">
+                <div class="rounded-3xl hero-gradient text-white p-6 sm:p-8 shadow-lg">
+                    <span class="px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-300 text-xs font-bold uppercase tracking-wider">
+                        Lembar Kerja Praktik Peserta
+                    </span>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-3xl mt-2">
+                        SAATNYA BAPAK DAN IBU GURU BERKARYA!
+                    </h2>
+                    <p class="text-slate-200 text-sm sm:text-base mt-1">
+                        Ikuti 3 tantangan praktik berikut secara berurutan, lalu catat hasil karya Anda pada formulir portofolio di bawah ini.
+                    </p>
+                </div>
+
+                <!-- 3 Tugas Praktik -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <div class="bg-white rounded-2xl p-5 border-t-4 border-emerald-500 shadow-sm border border-slate-200">
+                        <span class="text-xs font-bold text-emerald-600 uppercase">Tantangan 01</span>
+                        <h3 class="font-display font-bold text-lg text-navy-900 mt-1">PRAKTIK 1: Merancang Prompt</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                            Buka ChatGPT dan susun satu <em>prompt</em> lengkap menggunakan formula <strong>P-K-T-D-H</strong> untuk membuat media atau perangkat pembelajaran sesuai kelas yang Bapak/Ibu ampu.
+                        </p>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-5 border-t-4 border-indigo-500 shadow-sm border border-slate-200">
+                        <span class="text-xs font-bold text-indigo-600 uppercase">Tantangan 02</span>
+                        <h3 class="font-display font-bold text-lg text-navy-900 mt-1">PRAKTIK 2: Produksi dengan Gemini AI</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                            Salin prompt ke Gemini AI untuk menghasilkan salah satu produk nyata:
+                            <br>&bull; <strong>MPI</strong> (Media Pembelajaran Interaktif), atau
+                            <br>&bull; <strong>RPM</strong> (Rencana Pembelajaran Mendalam), atau
+                            <br>&bull; <strong>Storybook Digital</strong> interaktif.
+                        </p>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-5 border-t-4 border-purple-500 shadow-sm border border-slate-200">
+                        <span class="text-xs font-bold text-purple-600 uppercase">Tantangan 03</span>
+                        <h3 class="font-display font-bold text-lg text-navy-900 mt-1">PRAKTIK 3: Publikasi GitHub Pages</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                            Simpan hasil kode HTML dari Gemini menjadi file <code class="bg-slate-100 px-1 rounded font-bold">index.html</code>, unggah ke repository GitHub baru, aktifkan GitHub Pages, dan salin tautan publiknya.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Formulir Pengumpulan Karya Peserta -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                    <h3 class="font-display font-bold text-xl text-navy-900 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-folder-plus text-royal-600"></i> Pencatatan Hasil Karya Praktik Peserta
+                    </h3>
+                    <form onsubmit="submitPracticeWork(event)" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-navy-900 mb-1">Nama Lengkap Peserta (beserta gelar)</label>
+                            <input type="text" id="prac-nama" required placeholder="Contoh: Budi Santoso, S.Pd." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-royal-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-navy-900 mb-1">Asal Sekolah</label>
+                            <input type="text" id="prac-sekolah" required placeholder="Contoh: SDN 1 Bulok" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-royal-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-navy-900 mb-1">Jenis Karya yang Dihasilkan</label>
+                            <select id="prac-jenis" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-royal-500 bg-white">
+                                <option value="Media Pembelajaran Interaktif (MPI)">Media Pembelajaran Interaktif (MPI)</option>
+                                <option value="Rencana Pembelajaran Mendalam (RPM)">Rencana Pembelajaran Mendalam (RPM)</option>
+                                <option value="Storybook Digital Pembelajaran">Storybook Digital Pembelajaran</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-navy-900 mb-1">Tautan Hasil Karya (URL GitHub Pages / Dokumen)</label>
+                            <input type="url" id="prac-link" required placeholder="Contoh: https://username.github.io/nama-repository/" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-royal-500">
+                        </div>
+                        <div class="md:col-span-2 flex justify-end">
+                            <button type="submit" class="px-6 py-3 rounded-xl bg-gradient-to-r from-navy-900 to-royal-700 hover:opacity-95 text-white font-bold text-sm shadow-md transition-all flex items-center gap-2">
+                                <i class="fa-solid fa-paper-plane"></i> Simpan & Tampilkan Karya di Daftar
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Daftar Karya Peserta yang Tercatat di Sesi Ini -->
+                    <div id="practice-list-wrapper" class="mt-6 pt-6 border-t border-slate-200 hidden">
+                        <h4 class="font-bold text-sm text-navy-900 mb-3">Daftar Karya Peserta Tercatat:</h4>
+                        <div id="practice-list" class="space-y-2.5"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- =============================================================== -->
+            <!-- MENU 8 UTAMA: EVALUASI (10 PG + 5 BENAR/SALAH) & REFLEKSI       -->
+            <!-- =============================================================== -->
+            <div id="section-evaluasi" class="tab-panel hidden space-y-6">
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                    <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-200">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-clipboard-check"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Evaluasi & Refleksi</span>
+                                <h2 class="font-display font-bold text-2xl text-navy-900">Uji Pemahaman Digitalisasi Pembelajaran</h2>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-xs text-slate-500 block">Total Instrumen:</span>
+                            <span class="font-bold text-sm text-navy-900">10 Pilihan Ganda + 5 Benar/Salah</span>
+                        </div>
+                    </div>
+
+                    <!-- Score Banner (Hidden until submitted) -->
+                    <div id="quiz-result-banner" class="hidden my-6 p-6 rounded-2xl bg-gradient-to-r from-navy-900 to-royal-800 text-white shadow-lg">
+                        <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                            <div>
+                                <span class="text-xs uppercase tracking-wider text-electric-300 font-bold">Hasil Evaluasi Otomatis</span>
+                                <h3 id="quiz-feedback-title" class="font-display font-extrabold text-2xl mt-1">Luar Biasa, Bapak/Ibu Guru!</h3>
+                                <p id="quiz-feedback-desc" class="text-sm text-slate-200 mt-1">Anda telah menguasai materi pemanfaatan AI dan publikasi GitHub Pages.</p>
+                            </div>
+                            <div class="text-center bg-white/10 px-6 py-4 rounded-2xl border border-white/20 shrink-0">
+                                <span class="text-xs text-slate-300 block">Skor Akhir</span>
+                                <span id="quiz-score-value" class="font-display font-extrabold text-4xl text-amber-300">100</span>
+                                <span id="quiz-correct-count" class="text-xs text-slate-200 block mt-0.5">15 / 15 Benar</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quiz Container -->
+                    <div id="quiz-container" class="space-y-8 mt-6">
+                        <!-- Questions injected by JS -->
+                    </div>
+
+                    <!-- Quiz Action Buttons -->
+                    <div class="mt-8 pt-6 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                        <button type="button" onclick="resetQuiz()" class="px-5 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 font-semibold text-sm transition-colors">
+                            <i class="fa-solid fa-rotate-right mr-1.5"></i> Ulangi Evaluasi
+                        </button>
+                        <button type="button" onclick="gradeQuiz()" class="px-7 py-3 rounded-xl bg-gradient-to-r from-electric-600 to-royal-600 hover:opacity-95 text-white font-display font-bold text-sm shadow-lg transition-all">
+                            <i class="fa-solid fa-check-double mr-1.5"></i> Periksa Jawaban & Lihat Pembahasan
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Refleksi Kegiatan Pengimbasan -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-4">
+                    <h3 class="font-display font-bold text-xl text-navy-900 flex items-center gap-2">
+                        <i class="fa-solid fa-comment-dots text-electric-600"></i> Refleksi Guru Setelah Kegiatan
+                    </h3>
+                    <p class="text-sm text-slate-600">Tuliskan refleksi singkat Bapak/Ibu mengenai pengalaman belajar membuat MPI, RPM, atau Storybook menggunakan AI hari ini:</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-navy-900 mb-1">Hal baru paling bermanfaat yang saya pelajari:</label>
+                            <textarea id="ref-1" rows="3" placeholder="Tuliskan refleksi Anda..." class="w-full p-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-electric-500"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-navy-900 mb-1">Rencana tindak lanjut saya di kelas:</label>
+                            <textarea id="ref-2" rows="3" placeholder="Tuliskan rencana penerapan di kelas..." class="w-full p-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-electric-500"></textarea>
+                        </div>
+                    </div>
+                    <div class="flex justify-end">
+                        <button onclick="saveReflection()" class="px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold transition-colors">
+                            <i class="fa-solid fa-bookmark mr-1.5"></i> Simpan Catatan Refleksi
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- =============================================================== -->
+            <!-- MENU 9: PROFIL PEMATERI                                         -->
+            <!-- =============================================================== -->
+            <div id="section-profil" class="tab-panel hidden space-y-6">
+                <div class="bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-200">
+                    <div class="hero-gradient h-36 sm:h-44 relative">
+                        <div class="absolute inset-0 tech-grid opacity-50"></div>
+                    </div>
+                    <div class="px-6 sm:px-10 pb-8 relative">
+                        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 -mt-14 sm:-mt-16 mb-6">
+                            <div class="flex items-end gap-4">
+                                <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl bg-gradient-to-br from-electric-500 via-indigo-600 to-royal-700 p-1 shadow-xl">
+                                    <div class="w-full h-full rounded-[1.35rem] bg-navy-900 flex flex-col items-center justify-center text-white">
+                                        <i class="fa-solid fa-chalkboard-user text-3xl sm:text-4xl text-electric-400 mb-1"></i>
+                                        <span class="text-[10px] font-bold tracking-widest uppercase text-slate-300">Pemateri</span>
+                                    </div>
+                                </div>
+                                <div class="pb-1">
+                                    <span class="px-2.5 py-0.5 rounded-full bg-royal-100 text-royal-800 text-xs font-bold">Narasumber Pengimbasan</span>
+                                    <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-navy-900 mt-1">RINA LISTYOSARI, S.Pd.</h2>
+                                    <p class="text-sm font-medium text-slate-600 flex items-center gap-1.5">
+                                        <i class="fa-solid fa-school text-electric-600"></i> SDN 1 BULOK (Tuan Rumah Pengimbasan)
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+                            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                                <h3 class="font-display font-bold text-base text-navy-900 border-b border-slate-200 pb-2">
+                                    Identitas Kegiatan Pengimbasan
+                                </h3>
+                                <dl class="space-y-2 text-sm">
+                                    <div class="flex justify-between gap-2">
+                                        <dt class="text-slate-500">Nama Kegiatan:</dt>
+                                        <dd class="font-semibold text-navy-900 text-right">Pengimbasan Digitalisasi Pembelajaran</dd>
+                                    </div>
+                                    <div class="flex justify-between gap-2">
+                                        <dt class="text-slate-500">Tema:</dt>
+                                        <dd class="font-semibold text-royal-700 text-right">Berkarya dengan AI, Berbagi untuk Negeri</dd>
+                                    </div>
+                                    <div class="flex justify-between gap-2">
+                                        <dt class="text-slate-500">Tuan Rumah:</dt>
+                                        <dd class="font-semibold text-navy-900 text-right">SDN 1 Bulok</dd>
+                                    </div>
+                                    <div class="flex justify-between gap-2">
+                                        <dt class="text-slate-500">Sasaran Peserta:</dt>
+                                        <dd class="font-semibold text-navy-900 text-right">Guru Sekolah Dasar & Rekan Sejawat</dd>
+                                    </div>
+                                </dl>
+                            </div>
+
+                            <div class="p-5 rounded-2xl bg-gradient-to-br from-navy-900 to-navy-800 text-white space-y-3">
+                                <h3 class="font-display font-bold text-base text-electric-400">
+                                    Pesan Inspiratif Pemateri
+                                </h3>
+                                <p class="text-sm text-slate-200 leading-relaxed italic">
+                                    “Teknologi kecerdasan buatan tidak akan pernah menggantikan ketulusan dan sentuhan hati seorang guru. Namun, guru yang mau belajar memanfaatkan teknologi akan mampu menghadirkan pengalaman belajar yang jauh lebih bermakna, kreatif, dan relevan bagi masa depan anak-anak didik kita.”
+                                </p>
+                                <div class="pt-2 text-xs text-amber-300 font-semibold">
+                                    — Rina Listyosari, S.Pd. (SDN 1 Bulok)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Bottom Prev/Next Navigation Footer -->
+        <footer class="bg-white border-t border-slate-200 py-4 px-4 sm:px-6 lg:px-8 mt-auto">
+            <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+                <button id="btn-prev-module" onclick="navigateStep(-1)" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold flex items-center gap-2 transition-colors disabled:opacity-40">
+                    <i class="fa-solid fa-chevron-left"></i> Sebelumnya
+                </button>
+                <span id="footer-module-indicator" class="text-xs text-slate-500 font-medium text-center">
+                    Menu 1 dari 9 &bull; Beranda
+                </span>
+                <button id="btn-next-module" onclick="navigateStep(1)" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-semibold flex items-center gap-2 transition-colors disabled:opacity-40">
+                    Selanjutnya <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT LOGIC & DATA                                               -->
+    <!-- ===================================================================== -->
+    <script>
+        // 1. DATA 9 MENU UTAMA MPI (Sesuai Bagian E & M)
+        const MODULES = [
+            {
+                id: 'beranda',
+                number: '01',
+                title: 'BERANDA',
+                shortTitle: 'Beranda',
+                icon: 'fa-house',
+                color: 'from-blue-600 to-cyan-500',
+                badge: 'Menu Utama',
+                desc: 'Peta navigasi interaktif seluruh materi dan aktivitas pengimbasan digitalisasi pembelajaran.'
+            },
+            {
+                id: 'tujuan',
+                number: '02',
+                title: 'TUJUAN PEMBELAJARAN',
+                shortTitle: 'Tujuan',
+                icon: 'fa-bullseye',
+                color: 'from-indigo-600 to-blue-500',
+                badge: 'Kompetensi',
+                desc: '6 capaian kompetensi guru dalam memanfaatkan ChatGPT, Gemini AI, dan GitHub Pages.'
+            },
+            {
+                id: 'chatgpt',
+                number: '03',
+                title: 'MATERI CHATGPT',
+                shortTitle: 'ChatGPT',
+                icon: 'fa-robot',
+                color: 'from-emerald-600 to-teal-500',
+                badge: 'Materi 1',
+                desc: 'Konsep AI, formula prompt efektif (P-K-T-D-H), contoh prompt SD, & lab latihan merakit prompt.'
+            },
+            {
+                id: 'gemini',
+                number: '04',
+                title: 'MATERI GEMINI AI',
+                shortTitle: 'Gemini AI',
+                icon: 'fa-wand-magic-sparkles',
+                color: 'from-violet-600 to-indigo-500',
+                badge: 'Materi 2',
+                desc: 'Mengenal Gemini AI Google, cara penggunaan, demonstrasi, dan pentingnya validasi guru.'
+            },
+            {
+                id: 'mpi',
+                number: '05',
+                title: 'PRAKTIK MEMBUAT MPI',
+                shortTitle: 'Membuat MPI',
+                icon: 'fa-laptop-code',
+                color: 'from-sky-600 to-blue-600',
+                badge: 'Materi 3',
+                desc: '8 langkah membuat Media Pembelajaran Interaktif (MPI) lengkap dengan 7 menu standar SD.'
+            },
+            {
+                id: 'rpm-storybook',
+                number: '06',
+                title: 'MEMBUAT RPM DAN STORYBOOK',
+                shortTitle: 'RPM & Storybook',
+                icon: 'fa-book-open-reader',
+                color: 'from-purple-600 to-pink-500',
+                badge: 'Materi 4 & 5',
+                desc: '10 tahapan menyusun Rencana Pembelajaran Mendalam (RPM) dan Storybook digital bergambar.'
+            },
+            {
+                id: 'github',
+                number: '07',
+                title: 'PUBLIKASI MENGGUNAKAN GITHUB',
+                shortTitle: 'GitHub Pages',
+                icon: 'fa-brands fa-github',
+                color: 'from-slate-800 to-slate-600',
+                badge: 'Materi 6',
+                desc: 'Panduan 15 langkah mengubah file index.html menjadi tautan publik via GitHub Pages.'
+            },
+            {
+                id: 'praktik-peserta',
+                number: '07B',
+                title: 'LEMBAR PRAKTIK PESERTA',
+                shortTitle: 'Praktik Peserta',
+                icon: 'fa-pen-ruler',
+                color: 'from-teal-600 to-emerald-500',
+                badge: 'Workshop',
+                desc: '3 tantangan praktik langsung & formulir pengumpulan tautan karya Bapak/Ibu Guru.'
+            },
+            {
+                id: 'evaluasi',
+                number: '08',
+                title: 'EVALUASI DAN REFLEKSI',
+                shortTitle: 'Evaluasi & Refleksi',
+                icon: 'fa-clipboard-check',
+                color: 'from-amber-500 to-orange-600',
+                badge: 'Kuis 15 Soal',
+                desc: '10 soal Pilihan Ganda, 5 soal Benar/Salah dengan skor otomatis, pembahasan, & refleksi.'
+            },
+            {
+                id: 'profil',
+                number: '09',
+                title: 'PROFIL PEMATERI',
+                shortTitle: 'Profil Pemateri',
+                icon: 'fa-id-badge',
+                color: 'from-navy-800 to-royal-700',
+                badge: 'Narasumber',
+                desc: 'Profil Rina Listyosari, S.Pd. dan informasi tuan rumah kegiatan SDN 1 Bulok.'
+            }
+        ];
+
+        // 2. DATA SOAL EVALUASI (10 Pilihan Ganda + 5 Benar/Salah sesuai Bagian N)
+        const QUIZ_QUESTIONS = [
+            // 10 Soal Pilihan Ganda
+            {
+                type: 'pg',
+                q: '1. Apa yang dimaksud dengan Artificial Intelligence (AI) dalam konteks teknologi pendidikan?',
+                options: [
+                    'Perangkat keras komputer yang hanya berfungsi untuk mencetak dokumen',
+                    'Teknologi kecerdasan buatan yang dirancang untuk meniru kemampuan berpikir manusia dalam membantu menyelesaikan tugas',
+                    'Jaringan internet kabel yang menghubungkan antar ruang kelas di sekolah',
+                    'Aplikasi pengolah angka manual tanpa bantuan algoritma'
+                ],
+                answer: 1,
+                explanation: 'AI (Kecerdasan Buatan) adalah sistem komputer yang mampu memproses informasi, memahami bahasa, dan membantu menyelesaikan tugas intelektual seperti merancang bahan ajar.'
+            },
+            {
+                type: 'pg',
+                q: '2. Fungsi utama ChatGPT bagi guru Sekolah Dasar dalam kegiatan pengimbasan ini adalah...',
+                options: [
+                    'Menggantikan kehadiran guru sepenuhnya di dalam kelas',
+                    'Membantu merancang ide materi, menyusun soal, dan merakit prompt terstruktur',
+                    'Menyimpan file website secara online agar mendapat alamat domain publik',
+                    'Memperbaiki kerusakan perangkat keras laptop guru'
+                ],
+                answer: 1,
+                explanation: 'ChatGPT berperan sebagai asisten cerdas berbasis percakapan untuk menyusun ide pembelajaran dan merangkai prompt yang efektif.'
+            },
+            {
+                type: 'pg',
+                q: '3. Instruksi atau perintah teks yang diketikkan guru kepada AI untuk menghasilkan keluaran tertentu disebut...',
+                options: [
+                    'Repository',
+                    'Browser',
+                    'Prompt',
+                    'Domain'
+                ],
+                answer: 2,
+                explanation: 'Prompt adalah perintah atau instruksi yang diberikan pengguna kepada AI. Kualitas prompt sangat menentukan kualitas jawaban AI.'
+            },
+            {
+                type: 'pg',
+                q: '4. Urutan formula menyusun prompt yang efektif agar hasilnya tepat sasaran adalah...',
+                options: [
+                    'Peran – Konteks – Tugas – Detail – Hasil',
+                    'Judul – Daftar Pustaka – Lampiran – Penutup',
+                    'Upload – Commit – Settings – Save',
+                    'Login – Logout – Refresh – Delete'
+                ],
+                answer: 0,
+                explanation: 'Formula P-K-T-D-H (Peran, Konteks, Tugas, Detail, Hasil) memastikan AI memahami siapa perannya, sasaran siswa, fitur yang diminta, dan format akhirnya.'
+            },
+            {
+                type: 'pg',
+                q: '5. Keunggulan utama Gemini AI dalam pembuatan Media Pembelajaran Interaktif (MPI) adalah...',
+                options: [
+                    'Hanya dapat membalas pesan dengan satu kalimat singkat',
+                    'Mampu menghasilkan kode aplikasi web interaktif (HTML/CSS/JS) secara utuh dan siap dijalankan',
+                    'Tidak memerlukan koneksi internet sama sekali saat digunakan',
+                    'Otomatis mencetak buku paket tanpa printer'
+                ],
+                answer: 1,
+                explanation: 'Gemini AI adalah model multimodal Google yang sangat andal dalam menghasilkan kode aplikasi pembelajaran interaktif berbasis web dalam satu file utuh.'
+            },
+            {
+                type: 'pg',
+                q: '6. Manakah komponen menu yang ideal ada di dalam sebuah MPI untuk siswa Sekolah Dasar?',
+                options: [
+                    'Materi, Simulasi, Praktikum, Game, LKPD, Evaluasi, dan Profil Pengembang',
+                    'Hanya berisi teks panjang tanpa tombol navigasi',
+                    'Pengaturan server, database SQL, dan kode keamanan jaringan',
+                    'Daftar harga barang elektronik dan iklan komersial'
+                ],
+                answer: 0,
+                explanation: 'MPI yang lengkap untuk siswa SD memadukan penyampaian materi, simulasi/praktikum, permainan edukatif, LKPD, evaluasi, dan profil guru pengembang.'
+            },
+            {
+                type: 'pg',
+                q: '7. Setelah Gemini AI menghasilkan draf Rencana Pembelajaran Mendalam (RPM), langkah wajib yang harus dilakukan guru adalah...',
+                options: [
+                    'Langsung mencetaknya tanpa membaca isinya terlebih dahulu',
+                    'Memeriksa kembali dan menyesuaikannya dengan kurikulum, karakteristik murid, dan kondisi sekolah',
+                    'Menghapus seluruh tujuan pembelajaran yang ada di dalamnya',
+                    'Mengunggah data pribadi seluruh siswa ke dalam RPM publik'
+                ],
+                answer: 1,
+                explanation: 'Hasil AI adalah draf bantu. Guru tetap memegang kendali pedagogis untuk menyesuaikan isi RPM dengan karakteristik murid dan kondisi nyata di sekolah.'
+            },
+            {
+                type: 'pg',
+                q: '8. Hal penting yang harus diperhatikan saat membuat Storybook digital bergambar menggunakan AI untuk siswa SD adalah...',
+                options: [
+                    'Menggunakan bahasa ilmiah tingkat perguruan tinggi',
+                    'Membuat 100 halaman penuh teks tanpa ilustrasi',
+                    'Menjaga konsistensi tampilan tokoh di setiap halaman serta menggunakan bahasa yang sesuai usia anak',
+                    'Menghilangkan pesan moral atau nilai karakter cerita'
+                ],
+                answer: 2,
+                explanation: 'Konsistensi karakter tokoh dari halaman awal hingga akhir serta bahasa yang ramah anak membuat cerita mudah dipahami dan menarik bagi siswa SD.'
+            },
+            {
+                type: 'pg',
+                q: '9. Apa nama file utama yang WAJIB digunakan saat mengunggah aplikasi MPI berbasis HTML ke GitHub agar dapat langsung tampil sebagai halaman web?',
+                options: [
+                    'materi_sekolah.docx',
+                    'index.html',
+                    'presentasi.pptx',
+                    'gambar_utama.jpg'
+                ],
+                answer: 1,
+                explanation: 'Server web standar seperti GitHub Pages mencari file bernama index.html (dengan huruf kecil) sebagai halaman beranda utama.'
+            },
+            {
+                type: 'pg',
+                q: '10. Pada pengaturan GitHub Pages (Settings > Pages), pilihan Branch dan Folder yang tepat untuk memublikasikan karya adalah...',
+                options: [
+                    'Branch: main dan Folder: / (root)',
+                    'Branch: None dan Folder: /docs',
+                    'Branch: private dan Folder: /system',
+                    'Branch: draft dan Folder: /trash'
+                ],
+                answer: 0,
+                explanation: 'Memilih branch "main" dan folder "/ (root)" memerintahkan GitHub Pages untuk memublikasikan file index.html yang berada di direktori utama repository.'
+            },
+
+            // 5 Soal Benar atau Salah
+            {
+                type: 'bs',
+                q: '11. [Benar / Salah] GitHub Pages digunakan untuk memublikasikan file web statis seperti HTML, CSS, dan JavaScript, bukan untuk menjalankan server backend atau database.',
+                options: ['Benar', 'Salah'],
+                answer: 0,
+                explanation: 'BENAR. GitHub Pages dirancang khusus sebagai layanan hosting statis untuk file HTML, CSS, dan JavaScript.'
+            },
+            {
+                type: 'bs',
+                q: '12. [Benar / Salah] Guru boleh mengunggah data pribadi siswa (seperti NIK dan alamat lengkap) atau API Key rahasia ke repository GitHub yang bersifat Public.',
+                options: ['Benar', 'Salah'],
+                answer: 1,
+                explanation: 'SALAH. Repository publik dapat dilihat siapa saja di internet, sehingga dilarang keras mengunggah data pribadi siswa, password, maupun API Key.'
+            },
+            {
+                type: 'bs',
+                q: '13. [Benar / Salah] Semakin jelas peran, konteks kelas, dan detail fitur yang ditulis dalam prompt, semakin akurat hasil yang diberikan oleh ChatGPT maupun Gemini AI.',
+                options: ['Benar', 'Salah'],
+                answer: 0,
+                explanation: 'BENAR. Prompt yang spesifik dan terstruktur memandu AI menghasilkan keluaran yang sesuai kebutuhan pembelajaran.'
+            },
+            {
+                type: 'bs',
+                q: '14. [Benar / Salah] Jika hasil aplikasi MPI dari Gemini AI belum sesuai keinginan, guru harus menghapus akun Google dan membuat akun baru dari awal.',
+                options: ['Benar', 'Salah'],
+                answer: 1,
+                explanation: 'SALAH. Guru cukup mengetikkan perintah perbaikan (iterasi) pada kolom percakapan Gemini yang sama hingga tampilannya sesuai harapan.'
+            },
+            {
+                type: 'bs',
+                q: '15. [Benar / Salah] Contoh format alamat tautan publik hasil GitHub Pages memiliki pola https://username.github.io/nama-repository/.',
+                options: ['Benar', 'Salah'],
+                answer: 0,
+                explanation: 'BENAR. Setelah GitHub Pages aktif, karya dapat diakses melalui URL dengan struktur https://username.github.io/nama-repository/.'
+            }
+        ];
+
+        // State Variables
+        let currentModuleIndex = 0;
+        let isSpeaking = false;
+        const userAnswers = new Array(QUIZ_QUESTIONS.length).fill(null);
+
+        // =====================================================================
+        // INITIALIZATION
+        // =====================================================================
+        window.onload = function() {
+            renderNavTabs();
+            renderHomeCards();
+            renderQuiz();
+        };
+
+        // =====================================================================
+        // COVER PAGE & NARRATION FUNCTIONS
+        // =====================================================================
+        function handleLogoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = document.getElementById('school-logo-preview');
+                const placeholder = document.getElementById('school-logo-placeholder');
+                img.src = e.target.result;
+                img.classList.remove('hidden');
+                placeholder.classList.add('hidden');
+                showToast('Logo resmi SDN 1 Bulok berhasil ditampilkan!', 'success');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function toggleWelcomeNarration() {
+            const text = "Selamat datang Bapak dan Ibu Guru dalam kegiatan Pengimbasan Digitalisasi Pembelajaran di SDN 1 Bulok. Mari kita belajar memanfaatkan kecerdasan buatan untuk menciptakan pembelajaran yang lebih kreatif, interaktif, dan bermakna.";
+            
+            if (!('speechSynthesis' in window)) {
+                showToast('Browser Anda tidak mendukung fitur suara otomatis.', 'error');
+                return;
+            }
+
+            if (isSpeaking) {
+                window.speechSynthesis.cancel();
+                isSpeaking = false;
+                updateNarrationUI(false);
+                return;
+            }
+
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'id-ID';
+            utterance.rate = 0.96;
+            utterance.pitch = 1.02;
+
+            utterance.onstart = () => {
+                isSpeaking = true;
+                updateNarrationUI(true);
+            };
+            utterance.onend = () => {
+                isSpeaking = false;
+                updateNarrationUI(false);
+            };
+            utterance.onerror = () => {
+                isSpeaking = false;
+                updateNarrationUI(false);
+            };
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function updateNarrationUI(active) {
+            const label = document.getElementById('narration-label');
+            const icon = document.getElementById('narration-icon');
+            if (label && icon) {
+                if (active) {
+                    label.textContent = 'Hentikan Narasi';
+                    icon.className = 'fa-solid fa-stop text-xs';
+                } else {
+                    label.textContent = 'Putar Narasi Pembuka';
+                    icon.className = 'fa-solid fa-volume-high text-xs';
+                }
+            }
+        }
+
+        function startActivity() {
+            document.getElementById('cover-page').classList.add('hidden');
+            document.getElementById('main-app').classList.remove('hidden');
+            switchModule(0);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function backToCover() {
+            document.getElementById('main-app').classList.add('hidden');
+            document.getElementById('cover-page').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // =====================================================================
+        // NAVIGATION & MODULE SWITCHING
+        // =====================================================================
+        function renderNavTabs() {
+            const container = document.getElementById('nav-tabs');
+            container.innerHTML = MODULES.map((mod, idx) => `
+                <button 
+                    id="tab-btn-${idx}"
+                    onclick="switchModule(${idx})"
+                    class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all border border-transparent text-slate-300 hover:text-white hover:bg-navy-800">
+                    <i class="${mod.icon.startsWith('fa-brands') ? mod.icon : 'fa-solid ' + mod.icon}"></i>
+                    <span>${mod.shortTitle}</span>
+                </button>
+            `).join('');
+        }
+
+        function renderHomeCards() {
+            const grid = document.getElementById('home-cards-grid');
+            grid.innerHTML = MODULES.map((mod, idx) => `
+                <div onclick="switchModule(${idx})" class="cursor-pointer group bg-white rounded-3xl p-5 border border-slate-200 hover:border-royal-400 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${mod.color} text-white flex items-center justify-center text-lg shadow-md group-hover:scale-105 transition-transform">
+                                <i class="${mod.icon.startsWith('fa-brands') ? mod.icon : 'fa-solid ' + mod.icon}"></i>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 font-bold text-[11px]">
+                                ${mod.badge}
+                            </span>
+                        </div>
+                        <h4 class="font-display font-bold text-base text-navy-900 group-hover:text-royal-700 transition-colors">
+                            ${mod.title}
+                        </h4>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                            ${mod.desc}
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-electric-600">
+                        <span>Buka Halaman</span>
+                        <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function switchModule(index) {
+            if (index < 0 || index >= MODULES.length) return;
+            currentModuleIndex = index;
+
+            // Hide all panels
+            document.querySelectorAll('.tab-panel').forEach(panel => {
+                panel.classList.add('hidden');
+            });
+
+            // Show target panel
+            const targetId = 'section-' + MODULES[index].id;
+            const targetEl = document.getElementById(targetId);
+            if (targetEl) {
+                targetEl.classList.remove('hidden');
+            }
+
+            // Update active tab styling
+            MODULES.forEach((_, idx) => {
+                const btn = document.getElementById('tab-btn-' + idx);
+                if (!btn) return;
+                if (idx === index) {
+                    btn.className = 'shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all bg-gradient-to-r from-electric-500 to-royal-600 text-white shadow-md';
+                    btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                } else {
+                    btn.className = 'shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all border border-transparent text-slate-300 hover:text-white hover:bg-navy-800';
+                }
+            });
+
+            // Update Progress Bar & Footer
+            const percent = Math.round(((index + 1) / MODULES.length) * 100);
+            document.getElementById('progress-bar').style.width = percent + '%';
+            document.getElementById('progress-text').textContent = `${index + 1}/${MODULES.length}`;
+            document.getElementById('footer-module-indicator').textContent = `Halaman ${index + 1} dari ${MODULES.length} • ${MODULES[index].title}`;
+
+            document.getElementById('btn-prev-module').disabled = index === 0;
+            document.getElementById('btn-next-module').disabled = index === MODULES.length - 1;
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function navigateStep(delta) {
+            switchModule(currentModuleIndex + delta);
+        }
+
+        // =====================================================================
+        // INTERACTIVE PROMPT BUILDER & STORYBOOK THEME SELECTOR
+        // =====================================================================
+        function buildInteractivePrompt() {
+            const peran = document.getElementById('pb-peran').value.trim() || 'ahli pengembang media pembelajaran SD';
+            const konteks = document.getElementById('pb-konteks').value.trim() || 'siswa kelas 4 SD mata pelajaran IPAS materi Siklus Air';
+            const tugas = document.getElementById('pb-tugas').value.trim() || 'buatkan Media Pembelajaran Interaktif (MPI)';
+            const detail = document.getElementById('pb-detail').value.trim() || 'Lengkapi dengan materi, kuis game, bahasa ramah anak SD';
+            const hasil = document.getElementById('pb-hasil').value.trim() || 'Hasilkan dalam satu file kode HTML lengkap yang responsif dan siap dijalankan';
+
+            const finalPrompt = `Bertindaklah sebagai ${peran}. Untuk kebutuhan pembelajaran ${konteks}, ${tugas}. ${detail}. ${hasil}.`;
+            document.getElementById('pb-output').textContent = finalPrompt;
+        }
+
+        function selectStoryTheme(theme) {
+            const promptText = `"Bertindaklah sebagai penulis buku cerita anak SD. Buatkan Storybook digital interaktif berbasis HTML terdiri dari 6 halaman dengan tema '${theme}'. Tokoh utama bernama Raka dan Sinta (siswa SD yang ceria, pertahankan konsistensi ciri tokoh di tiap halaman). Lengkapi setiap halaman dengan ilustrasi SVG menarik, tombol navigasi halaman berikutnya/sebelumnya, suara narasi otomatis berbahasa Indonesia, dan pesan moral di halaman terakhir."`;
+            document.getElementById('story-prompt-box').textContent = promptText;
+            showToast(`Prompt Storybook tema "${theme}" diperbarui!`, 'success');
+        }
+
+        // =====================================================================
+        // PRACTICE WORK PORTFOLIO SUBMISSION
+        // =====================================================================
+        function submitPracticeWork(e) {
+            e.preventDefault();
+            const nama = document.getElementById('prac-nama').value.trim();
+            const sekolah = document.getElementById('prac-sekolah').value.trim();
+            const jenis = document.getElementById('prac-jenis').value;
+            const link = document.getElementById('prac-link').value.trim();
+
+            const wrapper = document.getElementById('practice-list-wrapper');
+            const list = document.getElementById('practice-list');
+            wrapper.classList.remove('hidden');
+
+            const item = document.createElement('div');
+            item.className = 'p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-3';
+            item.innerHTML = `
+                <div>
+                    <span class="px-2 py-0.5 rounded bg-royal-100 text-royal-800 text-[11px] font-bold">${jenis}</span>
+                    <h5 class="font-bold text-navy-900 text-sm mt-1">${nama} <span class="font-normal text-slate-500">(${sekolah})</span></h5>
+                    <a href="${link}" target="_blank" rel="noopener noreferrer" class="text-xs text-electric-600 hover:underline break-all">
+                        <i class="fa-solid fa-up-right-from-square mr-1"></i>${link}
+                    </a>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
+                    <i class="fa-solid fa-circle-check mr-1"></i> Tercatat
+                </span>
+            `;
+            list.prepend(item);
+
+            e.target.reset();
+            showToast('Portofolio karya praktik berhasil dicatat!', 'success');
+        }
+
+        // =====================================================================
+        // QUIZ & REFLECTION LOGIC
+        // =====================================================================
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            let html = '';
+
+            QUIZ_QUESTIONS.forEach((item, qIdx) => {
+                if (qIdx === 0) {
+                    html += `<div class="pb-2 border-b border-slate-200"><h3 class="font-display font-bold text-lg text-navy-900">Bagian A: Soal Pilihan Ganda (Nomor 1–10)</h3></div>`;
+                } else if (qIdx === 10) {
+                    html += `<div class="pt-4 pb-2 border-b border-slate-200"><h3 class="font-display font-bold text-lg text-navy-900">Bagian B: Soal Benar atau Salah (Nomor 11–15)</h3></div>`;
+                }
+
+                const optionsHtml = item.options.map((opt, oIdx) => `
+                    <label id="opt-label-${qIdx}-${oIdx}" class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-electric-400 cursor-pointer transition-all bg-white">
+                        <input type="radio" name="q-${qIdx}" value="${oIdx}" onchange="selectAnswer(${qIdx}, ${oIdx})" class="mt-1 accent-royal-600">
+                        <span class="text-sm text-slate-700">${opt}</span>
+                    </label>
+                `).join('');
+
+                html += `
+                    <div id="q-card-${qIdx}" class="p-5 rounded-2xl bg-slate-50/80 border border-slate-200 space-y-3">
+                        <p class="font-bold text-navy-900 text-sm sm:text-base leading-relaxed">${item.q}</p>
+                        <div class="grid grid-cols-1 ${item.type === 'bs' ? 'sm:grid-cols-2' : ''} gap-2.5">
+                            ${optionsHtml}
+                        </div>
+                        <div id="q-exp-${qIdx}" class="hidden p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed"></div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function selectAnswer(qIdx, oIdx) {
+            userAnswers[qIdx] = oIdx;
+        }
+
+        function gradeQuiz() {
+            const unanswered = userAnswers.filter(a => a === null).length;
+            if (unanswered > 0) {
+                showToast(`Masih ada ${unanswered} soal yang belum dijawab. Silakan lengkapi terlebih dahulu!`, 'error');
+                return;
+            }
+
+            let correctCount = 0;
+
+            QUIZ_QUESTIONS.forEach((item, qIdx) => {
+                const chosen = userAnswers[qIdx];
+                const isCorrect = chosen === item.answer;
+                if (isCorrect) correctCount++;
+
+                // Highlight options
+                item.options.forEach((_, oIdx) => {
+                    const lbl = document.getElementById(`opt-label-${qIdx}-${oIdx}`);
+                    lbl.classList.remove('border-slate-200', 'bg-white');
+                    if (oIdx === item.answer) {
+                        lbl.classList.add('border-emerald-500', 'bg-emerald-50', 'font-semibold');
+                    } else if (oIdx === chosen && !isCorrect) {
+                        lbl.classList.add('border-rose-500', 'bg-rose-50');
+                    } else {
+                        lbl.classList.add('border-slate-200', 'bg-white', 'opacity-70');
+                    }
+                });
+
+                // Show explanation
+                const expBox = document.getElementById(`q-exp-${qIdx}`);
+                expBox.classList.remove('hidden');
+                if (isCorrect) {
+                    expBox.className = 'p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed bg-emerald-100/80 text-emerald-950 border border-emerald-300';
+                    expBox.innerHTML = `<strong><i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> Jawaban Benar!</strong> ${item.explanation}`;
+                } else {
+                    expBox.className = 'p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed bg-rose-100/80 text-rose-950 border border-rose-300';
+                    expBox.innerHTML = `<strong><i class="fa-solid fa-circle-xmark text-rose-600 mr-1"></i> Kurang Tepat.</strong> ${item.explanation}`;
+                }
+            });
+
+            const score = Math.round((correctCount / QUIZ_QUESTIONS.length) * 100);
+            const banner = document.getElementById('quiz-result-banner');
+            banner.classList.remove('hidden');
+            document.getElementById('quiz-score-value').textContent = score;
+            document.getElementById('quiz-correct-count').textContent = `${correctCount} / ${QUIZ_QUESTIONS.length} Benar`;
+
+            const titleEl = document.getElementById('quiz-feedback-title');
+            const descEl = document.getElementById('quiz-feedback-desc');
+            if (score >= 85) {
+                titleEl.textContent = 'Sangat Memuaskan, Bapak/Ibu Guru Hebat!';
+                descEl.textContent = 'Pemahaman Anda mengenai ChatGPT, Gemini AI, RPM, Storybook, dan GitHub Pages sangat luar biasa.';
+            } else if (score >= 70) {
+                titleEl.textContent = 'Bagus! Anda Sudah Memahami Konsep Dasar.';
+                descEl.textContent = 'Silakan baca pembahasan di bawah untuk menyempurnakan pemahaman Anda.';
+            } else {
+                titleEl.textContent = 'Terus Semangat Belajar!';
+                descEl.textContent = 'Pelajari kembali pembahasan soal di bawah ini, lalu coba ulangi evaluasi.';
+            }
+
+            banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            showToast(`Evaluasi selesai! Skor Anda: ${score}`, 'success');
+        }
+
+        function resetQuiz() {
+            userAnswers.fill(null);
+            document.getElementById('quiz-result-banner').classList.add('hidden');
+            renderQuiz();
+            showToast('Evaluasi telah diatur ulang.', 'info');
+        }
+
+        function saveReflection() {
+            const r1 = document.getElementById('ref-1').value.trim();
+            const r2 = document.getElementById('ref-2').value.trim();
+            if (!r1 && !r2) {
+                showToast('Silakan isi minimal satu kolom refleksi terlebih dahulu.', 'error');
+                return;
+            }
+            showToast('Terima kasih! Catatan refleksi Bapak/Ibu Guru telah tersimpan.', 'success');
+        }
+
+        // =====================================================================
+        // CLIPBOARD & TOAST NOTIFICATION UTILITIES (No alert() used)
+        // =====================================================================
+        function copyText(elementId) {
+            const el = document.getElementById(elementId);
+            if (!el) return;
+            const text = el.textContent.trim();
+
+            const tempArea = document.createElement('textarea');
+            tempArea.value = text;
+            tempArea.style.position = 'fixed';
+            tempArea.style.left = '-9999px';
+            document.body.appendChild(tempArea);
+            tempArea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Teks berhasil disalin ke clipboard!', 'success');
+            } catch (err) {
+                showToast('Gagal menyalin teks. Silakan salin secara manual.', 'error');
+            }
+            document.body.removeChild(tempArea);
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            let bgClass = 'bg-navy-900 border-electric-400';
+            let iconClass = 'fa-solid fa-circle-info text-electric-400';
+            if (type === 'success') {
+                bgClass = 'bg-emerald-900 border-emerald-400';
+                iconClass = 'fa-solid fa-circle-check text-emerald-400';
+            } else if (type === 'error') {
+                bgClass = 'bg-rose-900 border-rose-400';
+                iconClass = 'fa-solid fa-circle-exclamation text-rose-400';
+            }
+
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl text-white text-xs sm:text-sm font-medium shadow-xl border-l-4 ${bgClass} transition-all duration-300`;
+            toast.innerHTML = `<i class="${iconClass} text-base"></i><span>${message}</span>`;
+
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(10px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+    </script>
+</body>
+</html>
